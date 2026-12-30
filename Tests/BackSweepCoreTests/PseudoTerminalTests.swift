@@ -20,7 +20,7 @@
             let terminal = try PseudoTerminal(
                 executable: URL(fileURLWithPath: "/bin/bash"), arguments: ["-c", script],
                 environment: MoleEnvironment.live(), columns: 80, rows: 24,
-                onOutput: output.append,
+                onOutput: { output.append($0) },
                 onExit: {
                     exitCode = $0
                     ended.fulfill()

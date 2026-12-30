@@ -1,19 +1,19 @@
 -- Small remote control for the interface test.
 -- open | press <title> | has <text> | type <text> | dump
 on run arguments
-	set command to item 1 of arguments
+	set operation to item 1 of arguments
 	tell application "System Events" to tell process "backSweep"
-		if command is "open" then
+		if operation is "open" then
 			click menu bar item 1 of menu bar (count of menu bars)
 			return "ok"
-		else if command is "type" then
+		else if operation is "type" then
 			keystroke (item 2 of arguments)
 			key code 36
 			return "ok"
 		end if
 	end tell
 	set found to my elements()
-	if command is "dump" then
+	if operation is "dump" then
 		set report to ""
 		repeat with entry in found
 			set report to report & (|role| of entry) & " | " & (|text| of entry) & linefeed
@@ -21,12 +21,12 @@ on run arguments
 		return report
 	end if
 	set wanted to item 2 of arguments
-	if command is "has" then
+	if operation is "has" then
 		repeat with entry in found
 			if (|text| of entry) contains wanted then return true
 		end repeat
 		return false
-	else if command is "press" then
+	else if operation is "press" then
 		repeat with entry in found
 			if (|role| of entry) is "AXButton" and (|text| of entry) starts with wanted then
 				tell application "System Events" to click (|element| of entry)
