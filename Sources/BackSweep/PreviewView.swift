@@ -32,11 +32,23 @@ struct PreviewView: View {
     private var result: some View {
         VStack(spacing: 14) {
             failure
-            switch task {
-            case .clean: CleanResult(run: run)
-            case .optimize: OptimizeResult(run: run)
+            if run.phase == .running || run.phase == .finished || hasFigures {
+                switch task {
+                case .clean: CleanResult(run: run)
+                case .optimize: OptimizeResult(run: run)
+                }
             }
         }
+    }
+
+    /// A preview that stopped early only shows a chart if it measured something. A zero would be false.
+    private var hasFigures: Bool {
+        run.clean.totalBytes > 0 || !run.optimize.steps.isEmpty
+    }
+
+    private var hasFailed: Bool {
+        if case .failed = run.phase { return true }
+        return false
     }
 
     private var status: Text {
@@ -89,9 +101,12 @@ struct PreviewView: View {
             if run.phase == .running {
                 Button("Cancel") { model.cancelPreview(task) }.buttonStyle(ActionButtonStyle())
             } else {
-                Button("Repeat") { model.startPreview(task) }.buttonStyle(ActionButtonStyle())
-                Button(task == .clean ? "Clean…" : "Optimize…") { model.openSession(task) }
-                    .buttonStyle(ActionButtonStyle(kind: .primary))
+                Button("Repeat") { model.startPreview(task) }
+                    .buttonStyle(ActionButtonStyle(kind: hasFailed ? .primary : .secondary))
+                if !hasFailed {
+                    Button(task == .clean ? "Clean…" : "Optimize…") { model.openSession(task) }
+                        .buttonStyle(ActionButtonStyle(kind: .primary))
+                }
             }
         }
     }

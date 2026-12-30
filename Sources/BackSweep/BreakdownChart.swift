@@ -20,14 +20,19 @@ struct BreakdownChart: View {
             switch style {
             case .ring:
                 RingChart(
-                    breakdown: breakdown, total: total, isMeasuring: isRunning && report.totalBytes == 0,
+                    breakdown: breakdown, total: total, isMeasuring: isMeasuring,
                     isRunning: isRunning, highlighted: $highlighted
                 )
                 .frame(width: 168, height: 168)
             case .bars:
                 VStack(spacing: 2) {
-                    total.font(.system(size: 34, weight: .semibold))
-                    Text("can be cleaned").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                    if isMeasuring {
+                        Text(verbatim: "…").font(.system(size: 34, weight: .semibold))
+                    } else {
+                        total.font(.system(size: 34, weight: .semibold))
+                    }
+                    Text(isMeasuring ? "measuring…" : "can be cleaned").font(.system(size: 12)).foregroundStyle(
+                        Theme.secondaryText)
                 }
             }
             legend(breakdown)
@@ -35,6 +40,8 @@ struct BreakdownChart: View {
         .animation(Theme.reveal, value: breakdown)
         .animation(Theme.reveal, value: style)
     }
+
+    private var isMeasuring: Bool { isRunning && report.totalBytes == 0 }
 
     private var total: Text {
         Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
@@ -46,7 +53,7 @@ struct BreakdownChart: View {
                 Image(systemName: "chart.pie").tag(ChartStyle.ring).accessibilityLabel(Text("Ring"))
                 Image(systemName: "chart.bar.xaxis").tag(ChartStyle.bars).accessibilityLabel(Text("Bars"))
             }
-            .frame(width: 76, alignment: .leading)
+            .fixedSize()
             Spacer(minLength: 0)
             Picker("Group by", selection: $grouping) {
                 Text("Category").tag(ChartGrouping.category)
