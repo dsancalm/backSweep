@@ -103,6 +103,8 @@ final class BubbleController: NSObject {
 private final class BubblePanel: NSPanel {
     var onEscape: () -> Void = {}
     private let shownAt = ProcessInfo.processInfo.systemUptime
+    /// Also true until the first click: the end of the one that opened the bubble can arrive here.
+    private var ignoresClick = true
 
     init(contentRect: NSRect) {
         super.init(
@@ -123,12 +125,11 @@ private final class BubblePanel: NSPanel {
     /// Leaves out the second click of a double click. The first one can change the buttons, and the second would press
     /// what is now under the pointer, such as the confirmation of a cleanup.
     override func sendEvent(_ event: NSEvent) {
-        if event.type == .leftMouseDown,
-            event.clickCount > 1 || event.timestamp - shownAt < NSEvent.doubleClickInterval
-        {
-            return
+        if event.type == .leftMouseDown {
+            ignoresClick = event.clickCount > 1 || event.timestamp - shownAt < NSEvent.doubleClickInterval
         }
-        super.sendEvent(event)
+        let isClick = [.leftMouseDown, .leftMouseDragged, .leftMouseUp].contains(event.type)
+        if !(isClick && ignoresClick) { super.sendEvent(event) }
     }
 
     override func cancelOperation(_ sender: Any?) {
