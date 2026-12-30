@@ -58,6 +58,24 @@ final class PreviewProcessTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
     }
 
+    /// With `timeout` of coreutils installed, as in CI, the step would outlive Mole.
+    func testCancelStopsAStepWithTheTimeLimitOfTheRealMole() async throws {
+        let library = "/opt/homebrew/opt/mole/libexec/lib/core/timeout.sh"
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: library), "Mole is not installed")
+        let marker = directory.appendingPathComponent("survived")
+        let mole = try script(
+            "source \(library); run_with_timeout 10 bash -c \"echo ready; sleep 4; touch '\(marker.path)'\"")
+        let preview = PreviewProcess(executable: mole, task: .clean)
+        var isReady = false
+        for await event in try preview.start() where event == .line("ready") {
+            isReady = true
+            preview.cancel()
+        }
+        XCTAssertTrue(isReady)
+        try await Task.sleep(nanoseconds: 4_500_000_000)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
+    }
+
     func testAMissingExecutableIsReportedAsAnError() {
         let missing = directory.appendingPathComponent("missing")
         XCTAssertThrowsError(try PreviewProcess(executable: missing, task: .clean).start())

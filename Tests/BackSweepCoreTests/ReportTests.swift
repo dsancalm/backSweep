@@ -115,6 +115,19 @@ final class ReportTests: XCTestCase {
         }
     }
 
+    func testWhatIsInUseCanStillBeCleanedLater() {
+        // If the app is closed before the cleanup, Mole deletes what this preview does not count.
+        let some = report("Potential space: 800.0MB · 40 items", "Skipped in this preview · Xcode, Notion")
+        XCTAssertEqual(some.skippedInUse, "Xcode, Notion")
+        XCTAssertTrue(some.isPartial)
+        let none = report("No additional reclaimable space detected.", "Skipped in this preview · Xcode")
+        XCTAssertFalse(none.foundNothing)
+    }
+
+    func testASizeTooLargeToBeRealIsIgnored() {
+        XCTAssertEqual(report("➤ Browsers", "  ○ Chrome · 999999999TB dry").totalBytes, 0)
+    }
+
     func testAPlusSignMeansThatThereMayBeMore() {
         let report = report("Potential space: 12.34GB+ · 1,024 items")
         XCTAssertTrue(report.isPartial)

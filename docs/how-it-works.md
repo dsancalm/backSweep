@@ -16,7 +16,8 @@ For this reason the previews and the commands open in a second window with the s
 * A real command opens in the bubble with a confirmation. Until **Clean now** or **Optimize now** is pressed, no process is started. The second click of a double click is ignored, so it cannot confirm by accident.
 * A preview never asks for the password. Mole then leaves the system caches out of the total, and the app says so.
 * While a command is running, quitting backSweep asks for confirmation, because it would stop the command halfway.
-* **Stop** is Control-C for the whole of Mole. Some steps of Mole take the terminal for themselves, and there the key alone would stop the step and Mole would go on with the next one. Others run apart from the terminal, where the key does not reach them. A step that runs as administrator can take up to its time limit to end.
+* **Stop** is Control-C for the whole of Mole. Some steps of Mole take the terminal for themselves, and there the key alone would stop the step and Mole would go on with the next one.
+* backSweep tells Mole which of its two ways of limiting the time of a step to use. With the other one, which needs `timeout` of coreutils, a deletion could go on for some seconds after stopping, cancelling or quitting.
 
 ## The password
 
@@ -24,7 +25,7 @@ The command runs in a terminal inside the bubble (a pseudoterminal of macOS, dra
 
 ## The figures
 
-The total is the one Mole prints. A `+` after it means that there is more: Mole adds one when it could not measure everything, and backSweep also does when another tool deletes part of it, such as `npm cache · would clean`, because Mole leaves that out of its total.
+The total is the one Mole prints. A `+` after it means that there is more: Mole adds one when it could not measure everything, and backSweep also does when another tool deletes part of it, such as `npm cache · would clean`, because Mole leaves that out of its total, or when Mole skips an app that is in use. The preview then names it, because a cleanup deletes its caches if it is closed by then.
 
 The parts of the chart come from the detailed list that Mole leaves in `~/.config/mole/clean-list.txt`, because some of the lines on screen have no size. While the preview is still running, that list does not exist yet and the parts are added up from the lines on screen, so they can change at the end.
 

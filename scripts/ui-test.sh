@@ -254,6 +254,18 @@ readme_shots "Cleanup preview" "Nothing was changed" preview
 start -AppleLanguages '(es)' -AppleLocale es_ES
 readme_shots "Vista previa de limpieza" "No se ha cambiado nada" preview-es
 
+# An app in use is not in the figures, and the preview has to name it.
+start -AppleLanguages '(en)' -AppleLocale en_US
+printf '#!/bin/bash\necho "Dry run complete - no changes made"\necho "Skipped in this preview · Xcode, Notion"\n' |
+    sudo tee "$mo" > /dev/null
+do_ui open
+sleep 1
+do_ui press "Cleanup preview"
+wait_for 10 "In use, so not in this preview: Xcode, Notion"
+wait_for 1 "Size unknown"
+sleep 1
+shot 19-preview-in-use
+
 # A preview that fails has to say so in the bubble and in the menu.
 start -AppleLanguages '(en)' -AppleLocale en_US
 printf '#!/bin/bash\necho "Something went wrong"\nexit 3\n' | sudo tee "$mo" > /dev/null

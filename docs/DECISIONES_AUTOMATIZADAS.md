@@ -106,9 +106,16 @@ La primera versión de backSweep se construyó sin consultar cada paso con el re
 * **Impacto:** hay `CONTRIBUTING.md` y `CODE_OF_CONDUCT.md`.
 * **Alternativa:** no aceptar contribuciones y quitar los dos archivos.
 
+### Límite de tiempo de los pasos de Mole
+
+* **Decisión:** backSweep fija las variables `MO_TIMEOUT_*` de Mole para que limite el tiempo de sus pasos con perl y no con `timeout` de coreutils.
+* **Motivo:** con `timeout`, un borrado seguía unos segundos después de detener, cancelar o salir.
+* **Impacto:** son variables internas de Mole. Si cambian de nombre, vuelve ese retraso, y un test con el Mole instalado lo detecta en la CI.
+* **Alternativa:** buscar desde la app todos los procesos que inicia Mole y pararlos uno a uno.
+
 ### Rondas de revisión
 
 * **Decisión:** tras tres revisiones independientes con fallos, se autorizan hasta tres más antes de fusionar.
 * **Motivo:** la app lanza un comando que borra sin preguntar, y la tercera revisión aún encontró fallos en esa parte.
-* **Impacto:** cada revisión gasta unos 280.000 tokens y tarda unos diez minutos. Si la sexta también encuentra fallos que impidan publicar, no se fusiona. La sexta encontró dos y el autor pidió otras tres rondas. Esa ampliación ya no es una decisión automática. La séptima encontró otros dos, y la octava, dos más.
+* **Impacto:** cada revisión gasta unos 280.000 tokens y tarda unos diez minutos. Si la sexta también encuentra fallos que impidan publicar, no se fusiona. La sexta encontró dos y el autor pidió otras tres rondas. Esa ampliación ya no es una decisión automática. La séptima encontró otros dos, la octava, dos más, y la novena, tres.
 * **Alternativa:** fusionar con lo corregido y dejar que los fallos restantes aparezcan en la prueba manual.

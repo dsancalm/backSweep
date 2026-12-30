@@ -114,7 +114,7 @@ private struct CleanResult: View {
         if run.phase == .finished, run.clean.totalBytes == 0, run.clean.isPartial {
             EmptyResult(
                 symbol: "questionmark.circle", color: Theme.warning, title: "Size unknown",
-                detail: "Mole found things to clean, but it could not measure them. They are in the full output.")
+                detail: "There can be more to clean than Mole measured. The details are in the full output.")
         } else if run.phase == .finished, run.clean.foundNothing {
             EmptyResult(
                 symbol: "checkmark.seal", title: "Nothing to clean",
@@ -123,14 +123,27 @@ private struct CleanResult: View {
             BreakdownChart(report: run.clean, isRunning: run.phase == .running).card()
         }
         if run.phase == .finished, run.clean.excludesSystemCaches {
-            Label(
-                "System caches are not in this total. They need your password, and a preview never asks for it.",
-                systemImage: "lock"
-            )
-            .font(.system(size: 12))
-            .foregroundStyle(Theme.secondaryText)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            note(
+                Text("System caches are not in this total. They need your password, and a preview never asks for it."),
+                symbol: "lock")
         }
+        if run.phase == .finished, let names = run.clean.skippedInUse {
+            note(
+                Text("In use, so not in this preview: \(names). A cleanup can delete their caches too."),
+                symbol: "app.badge")
+        }
+    }
+
+    private func note(_ text: Text, symbol: String) -> some View {
+        Label {
+            text
+        } icon: {
+            Image(systemName: symbol)
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(Theme.secondaryText)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

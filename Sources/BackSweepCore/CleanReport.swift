@@ -20,9 +20,11 @@ public struct CleanReport: Equatable, Sendable {
     public private(set) var categories: [Category] = []
     /// Section Mole is scanning. It is also the last one once the command ends.
     public private(set) var currentSection: String?
-    /// The total is a minimum: Mole says so with a "+", or another tool deletes part of it, such as
-    /// "npm cache · would clean".
-    public var isPartial: Bool { isAnnouncedTotalPartial || hasRowOutsideTotal }
+    /// The total is a minimum: Mole says so with a "+", another tool deletes part of it, such as
+    /// "npm cache · would clean", or Mole skipped something that a cleanup can include.
+    public var isPartial: Bool { isAnnouncedTotalPartial || hasRowOutsideTotal || skippedInUse != nil }
+    /// Names of what Mole left out because it was in use: "Xcode, Notion".
+    public private(set) var skippedInUse: String?
     /// System caches need administrator access, and a preview never asks for it.
     public private(set) var excludesSystemCaches = false
     /// Mole printed the summary of a finished preview.
@@ -59,6 +61,8 @@ public struct CleanReport: Equatable, Sendable {
             let value = line[range.upperBound...].prefix { $0 != " " }
             isAnnouncedTotalPartial = value.hasSuffix("+")
             announcedTotal = MoleOutput.lastSize(in: String(value.filter { $0 != "+" }))
+        } else if let range = line.range(of: "Skipped in this preview · ") {
+            skippedInUse = String(line[range.upperBound...])
         } else if let range = line.range(of: "Detailed file list: ") {
             detailsPath = String(line[range.upperBound...])
         }

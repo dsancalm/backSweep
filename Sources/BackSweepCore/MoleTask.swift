@@ -34,6 +34,12 @@ public enum MoleEnvironment {
         var environment = base
         let inherited = (base["PATH"] ?? "").split(separator: ":").map(String.init)
         environment["PATH"] = (searchPath + inherited.filter { !searchPath.contains($0) }).joined(separator: ":")
+        // Mole puts a time limit on its steps with `timeout` when it finds one, and that runs them in a group that no
+        // signal to Mole reaches: a deletion would go on after stopping, cancelling or quitting. This is what Mole
+        // passes to its own children to choose the other way it has, which ends the step together with Mole.
+        environment["MO_TIMEOUT_INITIALIZED"] = "1"
+        environment["MO_TIMEOUT_BIN"] = ""
+        environment["MO_TIMEOUT_PERL_BIN"] = "/usr/bin/perl"
         return environment
     }
 }

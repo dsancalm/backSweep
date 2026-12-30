@@ -16,7 +16,8 @@ Por este motivo las vistas previas y los comandos se abren en una segunda ventan
 * Un comando real se abre en la burbuja con una confirmación. Hasta que se pulsa **Limpiar ahora** u **Optimizar ahora** no se inicia ningún proceso. El segundo clic de un doble clic se ignora, así que no puede confirmar por accidente.
 * Una vista previa nunca pide la contraseña. Mole deja entonces las cachés del sistema fuera del total, y la app lo indica.
 * Mientras hay un comando en marcha, salir de backSweep pide confirmación, porque lo dejaría a medias.
-* **Detener** equivale a Control-C para todo Mole. Algunos pasos de Mole se quedan con el terminal, y ahí la tecla sola pararía el paso y Mole seguiría con el siguiente. Otros se ejecutan aparte del terminal, donde la tecla no llega. Un paso que se ejecuta como administrador puede tardar en acabar hasta su tiempo límite.
+* **Detener** equivale a Control-C para todo Mole. Algunos pasos de Mole se quedan con el terminal, y ahí la tecla sola pararía el paso y Mole seguiría con el siguiente.
+* backSweep indica a Mole cuál de sus dos formas de limitar el tiempo de un paso debe usar. Con la otra, que necesita el `timeout` de coreutils, un borrado podría seguir unos segundos después de detener, cancelar o salir.
 
 ## La contraseña
 
@@ -24,7 +25,7 @@ El comando se ejecuta en un terminal dentro de la burbuja (un pseudoterminal de 
 
 ## Las cifras
 
-El total es el que escribe Mole. Un `+` detrás indica que hay más: Mole lo añade cuando no ha podido medirlo todo, y backSweep también lo pone cuando otra herramienta borra una parte, como `npm cache · would clean`, porque Mole no la incluye en su total.
+El total es el que escribe Mole. Un `+` detrás indica que hay más: Mole lo añade cuando no ha podido medirlo todo, y backSweep también lo pone cuando otra herramienta borra una parte, como `npm cache · would clean`, porque Mole no la incluye en su total, o cuando Mole omite una app que está en uso. La vista previa dice entonces cuál es, porque una limpieza borra sus cachés si para entonces está cerrada.
 
 Las partes del gráfico salen de la lista detallada que Mole deja en `~/.config/mole/clean-list.txt`, porque algunas líneas de la pantalla no llevan tamaño. Mientras la vista previa sigue en marcha esa lista todavía no existe y las partes se suman desde las líneas de la pantalla, así que pueden cambiar al final.
 

@@ -20,7 +20,7 @@ enum MoleOutput {
             let number = Range(match.range(at: 1), in: text).flatMap({ Double(text[$0]) }),
             let unit = Range(match.range(at: 2), in: text).flatMap({ units[String(text[$0])] })
         else { return nil }
-        return Int64((number * unit).rounded())
+        return Int64(exactly: (number * unit).rounded())
     }
 
     static func firstInteger(in text: String) -> Int? {
