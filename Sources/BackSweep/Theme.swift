@@ -124,7 +124,7 @@ struct BubbleHeader: View {
     let task: MoleTask
     let title: LocalizedStringKey
     let status: Text
-    var close: (() -> Void)?
+    var close: (@MainActor () -> Void)?
 
     var body: some View {
         HStack(spacing: 10) {

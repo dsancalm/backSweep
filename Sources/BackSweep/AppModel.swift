@@ -53,7 +53,7 @@ final class AppModel: ObservableObject {
     }
 
     func cancelPreviews() {
-        MoleTask.allCases.forEach(cancelPreview)
+        for task in MoleTask.allCases { cancelPreview(task) }
     }
 
     private func receive(_ event: PreviewProcess.Event, for task: MoleTask, from process: PreviewProcess) {

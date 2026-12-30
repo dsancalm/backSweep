@@ -85,7 +85,7 @@ private enum TerminalPalette {
 
 /// Takes the keyboard while the terminal is on screen. The keys go straight to the command.
 private struct TerminalInput: NSViewRepresentable {
-    let send: (String) -> Void
+    let send: @MainActor (String) -> Void
 
     func makeNSView(context: Context) -> KeyView {
         let view = KeyView()
@@ -98,7 +98,7 @@ private struct TerminalInput: NSViewRepresentable {
     }
 
     final class KeyView: NSView {
-        var send: (String) -> Void = { _ in }
+        var send: @MainActor (String) -> Void = { _ in }
 
         override var acceptsFirstResponder: Bool { true }
 

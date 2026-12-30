@@ -43,10 +43,12 @@ final class LiveSession: ObservableObject {
                 onOutput: { [weak self, output] data in
                     // One redraw at most every 30 ms, however fast Mole prints.
                     guard output.append(data) else { return }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) { self?.refresh() }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+                        MainActor.assumeIsolated { self?.refresh() }
+                    }
                 },
                 onExit: { [weak self] code in
-                    DispatchQueue.main.async { self?.finish(code) }
+                    DispatchQueue.main.async { MainActor.assumeIsolated { self?.finish(code) } }
                 })
             phase = .running
         } catch {
