@@ -14,14 +14,16 @@ printf '\033[2J\033[H\n%sClean Your Mac%s\n\n' "$purple" "$reset"
 printf '%s➤%s System caches need sudo. %sEnter%s continue, %sSpace%s skip: ' \
     "$purple" "$reset" "$green" "$reset" "$gray" "$reset"
 IFS= read -rsn1 choice
-printf '\r\033[K'
+if [[ -z "$choice" ]]; then printf '\r\033[K'; fi
 if [[ "$choice" == $'\033' ]]; then
     printf '%sCanceled%s\n' "$gray" "$reset"
     exit 0
 fi
-if [[ -z "$choice" ]]; then
-    printf '%s➤%s Enter your credentials:\nPassword:' "$purple" "$reset"
+if [[ "$choice" != " " ]]; then
+    # A letter is already the start of the password.
+    if [[ -z "$choice" ]]; then printf '%s➤%s Enter your credentials:\nPassword:' "$purple" "$reset"; fi
     IFS= read -rs password
+    password="$choice$password"
     printf '\n'
     if [[ "$password" == "test-passwordé" ]]; then
         printf '%s✓%s Admin access granted\n\n' "$green" "$reset"

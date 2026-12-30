@@ -7,7 +7,8 @@ struct HomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if model.mole == nil {
+            // Without Mole a command already running still has to be within reach.
+            if model.mole == nil, runningTask == nil {
                 MissingMoleView(model: model)
             } else {
                 DiskCard(report: cleanable)

@@ -30,9 +30,8 @@ struct TerminalView: View {
         }
         .onTapGesture { focusRequests += 1 }
         // The button that answered is gone, or a password is expected.
-        .onChange(of: session.offersSkip) { _ in focusRequests += 1 }
-        .onChange(of: session.hidesInput) { _ in focusRequests += 1 }
-        .background(TerminalInput(send: session.send, focusRequests: focusRequests))
+        .onChange(of: session.prompt) { _ in focusRequests += 1 }
+        .background(TerminalInput(send: session.type, focusRequests: focusRequests))
         .background(TerminalPalette.background, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .environment(\.colorScheme, .dark)
     }

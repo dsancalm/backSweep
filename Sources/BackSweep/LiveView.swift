@@ -102,12 +102,11 @@ struct LiveView: View {
             case .running:
                 hint
                 Spacer()
-                if session.offersSkip {
+                Button("Stop", action: session.interrupt).buttonStyle(ActionButtonStyle())
+                if session.prompt == .systemCaches {
                     Button("Skip system caches") { session.send(" ") }.buttonStyle(ActionButtonStyle())
                     Button("Continue with password") { session.send("\r") }
                         .buttonStyle(ActionButtonStyle(kind: .primary))
-                } else {
-                    Button("Stop", action: session.interrupt).buttonStyle(ActionButtonStyle())
                 }
             case .finished, .failed:
                 Spacer()
@@ -120,7 +119,7 @@ struct LiveView: View {
     }
 
     @ViewBuilder private var hint: some View {
-        if session.hidesInput, !session.offersSkip {
+        if session.prompt == .password {
             Label("What you type now is hidden. Press Return to send it.", systemImage: "lock.fill")
                 .font(.system(size: 12))
                 .foregroundStyle(Theme.secondaryText)

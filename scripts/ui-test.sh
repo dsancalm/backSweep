@@ -159,6 +159,21 @@ wait_for 5 "Stopped"
 shot 11-clean-left
 do_ui press "Exit"
 
+# A letter at that question is the start of the password. Then Space would not skip, and the button has to go.
+do_ui open
+sleep 1
+do_ui press "Clean"
+wait_for 10 "Nothing has started yet"
+do_ui press "Clean now"
+wait_for 10 "Continue with password"
+do_ui type "h"
+wait_for 5 "What you type now is hidden"
+shot 11-clean-typed
+[[ "$(ui has "Skip system caches")" == false ]] || { echo "Skip is still offered" >&2; failures=$((failures + 1)); }
+do_ui press "Stop"
+wait_for 5 "Stopped"
+do_ui press "Exit"
+
 start -AppleLanguages '(es)' -AppleLocale es_ES
 do_ui open
 wait_for 10 "Vista previa de limpieza"

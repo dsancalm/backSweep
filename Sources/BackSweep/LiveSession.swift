@@ -18,15 +18,19 @@ final class LiveSession: ObservableObject {
         }
     }
 
+    /// What fits in the bubble with a scroll bar at the side. There is no horizontal scroll.
+    private static let columns = 82
+
     let task: MoleTask
     var onPhaseChange: () -> Void = {}
 
     @Published private(set) var phase = Phase.ready {
         didSet { onPhaseChange() }
     }
-    @Published private(set) var screen = TerminalScreen(columns: 88, rows: 24)
-    /// The command hides what is typed, so a password may be expected.
-    @Published private(set) var hidesInput = false
+    @Published private(set) var screen = TerminalScreen(columns: LiveSession.columns, rows: 24)
+    @Published private var hidesInput = false
+    /// Line of the terminal where the user last typed something other than Space or Return.
+    @Published private var typedLine: Int?
 
     private let executable: URL
     private var terminal: PseudoTerminal?
@@ -37,8 +41,10 @@ final class LiveSession: ObservableObject {
         self.executable = executable
     }
 
-    var offersSkip: Bool {
-        phase == .running && MolePrompt.offersSkip(screen.text(at: screen.cursor.line))
+    var prompt: MolePrompt? {
+        guard phase == .running else { return nil }
+        let line = screen.cursor.line
+        return MolePrompt(line: screen.text(at: line), hidesInput: hidesInput, hasTyped: typedLine == line)
     }
 
     func start() {
@@ -61,6 +67,12 @@ final class LiveSession: ObservableObject {
         } catch {
             phase = .failed(error.localizedDescription)
         }
+    }
+
+    /// What comes from the keyboard. The buttons use `send`.
+    func type(_ text: String) {
+        if text != " ", text != "\r" { typedLine = screen.cursor.line }
+        send(text)
     }
 
     func send(_ text: String) {

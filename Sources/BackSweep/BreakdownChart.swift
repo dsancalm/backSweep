@@ -114,7 +114,7 @@ struct BreakdownChart: View {
 /// Mole's section names are translated; folders are shown as they are.
 private func name(of slice: Breakdown.Slice) -> Text {
     guard let name = slice.name else { return Text("Other") }
-    return Text(LocalizedStringKey(name.replacingOccurrences(of: "%", with: "%%")))
+    return Text(verbatim: NSLocalizedString(name, comment: ""))
 }
 
 private struct RingChart: View {

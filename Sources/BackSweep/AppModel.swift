@@ -83,8 +83,8 @@ final class AppModel: ObservableObject {
     /// A command that ended while its bubble was away still has a result to show, unless a newer preview asks to
     /// run it again.
     func openSession(_ task: MoleTask, replacingResult: Bool = false) {
-        guard let mole else { return }
         if session == nil || (session?.phase != .running && (replacingResult || session?.task != task)) {
+            guard let mole else { return }
             let session = LiveSession(task: task, executable: mole)
             session.onPhaseChange = { [weak self] in self?.sessionPhaseDidChange() }
             self.session = session

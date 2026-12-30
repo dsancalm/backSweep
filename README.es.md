@@ -32,7 +32,7 @@ Mole se usa desde el terminal. backSweep es para quien quiere el mismo resultado
 * **Vista previa de limpieza** y **Vista previa de optimización**: ejecutan `mo clean --dry-run` y `mo optimize --dry-run` en segundo plano. No cambian nada. El menú y el icono indican si están en marcha, han terminado o han fallado.
 * **Gráfico de lo que se puede limpiar**: en anillo o en barras, agrupado por categoría o por carpeta, y con un tamaño mínimo para dejar fuera las partes pequeñas.
 * **Limpiar** y **Optimizar**: ejecutan `mo clean` y `mo optimize` en una burbuja bajo el icono. Todo el proceso está a la vista, la contraseña se escribe allí y al terminar hay un botón para salir.
-* **Siempre con confirmación**: `mo clean` borra sin preguntar, así que backSweep pregunta antes de empezar. Nunca se ejecuta en segundo plano.
+* **Siempre con confirmación**: `mo clean` borra sin preguntar, así que backSweep pregunta antes de empezar. Nunca empieza en segundo plano.
 * **Sin guardar la contraseña**: lo que se escribe va directo a macOS.
 * **Inglés y castellano**, modo claro y oscuro.
 
