@@ -1,35 +1,41 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-14, macos-15, macos-26]
-    runs-on: ${{ matrix.os }}
+  build:
+    name: Tests, lint and build
+    runs-on: macos-15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: sw_vers; xcodebuild -version; swift --version; csrutil status; swift format --version
-      - run: swift test
-        if: always()
-      - run: |
+      - name: Lint
+        run: |
+          swift format lint --recursive --strict Sources Tests Package.swift
+          python3 scripts/check-translations.py
+          plutil -lint Resources/Info.plist Resources/*.lproj/Localizable.strings
+          shellcheck scripts/*.sh
+      - name: Tests
+        run: swift test
+      - name: Build
+        run: scripts/build-app.sh
+      - name: Interface test
+        run: |
           brew install mole
-          mkdir -p out
-          mo --version
-          for t in clean optimize; do
-            NO_COLOR=1 TERM=dumb mo $t --dry-run < /dev/null > out/$t.txt 2>&1; echo "exit $?"
-          done
-          cp ~/.config/mole/clean-list.txt out/ || true
-          screencapture -x out/screen.png || true
-          cat out/clean.txt out/optimize.txt; tail -n 12 out/clean-list.txt
+          scripts/ui-test.sh build/screenshots
+      - name: Keep the screenshots
         if: always()
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: probe-${{ matrix.os }}
-          path: out
+          name: screenshots
+          path: build/screenshots

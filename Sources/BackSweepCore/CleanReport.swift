@@ -9,9 +9,12 @@ public struct CleanReport: Equatable, Sendable {
 
     public struct Category: Equatable, Sendable {
         public let name: String
+        /// Rows with a size, as Mole prints them.
         public internal(set) var items: [Item] = []
+        /// Size according to the detailed list, which also counts the rows that Mole prints without one.
+        var measuredBytes: Int64?
 
-        public var bytes: Int64 { items.reduce(0) { $0 + $1.bytes } }
+        public var bytes: Int64 { measuredBytes ?? items.reduce(0) { $0 + $1.bytes } }
     }
 
     public private(set) var categories: [Category] = []
@@ -23,6 +26,10 @@ public struct CleanReport: Equatable, Sendable {
     public private(set) var excludesSystemCaches = false
     /// Mole printed the summary of a finished preview.
     public private(set) var isComplete = false
+    /// File where Mole leaves every path with its size.
+    public private(set) var detailsPath: String?
+    /// Folders of the detailed list. Empty until Mole finishes.
+    public private(set) var folders: [Item] = []
 
     private var announcedTotal: Int64?
 
@@ -46,7 +53,46 @@ public struct CleanReport: Equatable, Sendable {
             let value = line[range.upperBound...].prefix { $0 != " " }
             isPartial = value.hasSuffix("+")
             announcedTotal = MoleOutput.lastSize(in: String(value.filter { $0 != "+" }))
+        } else if let range = line.range(of: "Detailed file list: ") {
+            detailsPath = String(line[range.upperBound...])
         }
+    }
+
+    /// Takes the size of each category and folder from the detailed list, which is exact. The printed rows are not:
+    /// some have no size and some repeat what another row already counted.
+    ///
+    ///     === Browsers ===
+    ///     /Users/me/Library/Caches/Arc  # 1.2GB, 3 items
+    ///     /Users/me/Library/Caches/Arc/Code  # 1.0GB, counted under /Users/me/Library/Caches/Arc
+    public mutating func applyDetails(_ contents: String) {
+        var sizes: [String: Int64] = [:]
+        var folderSizes: [String: Int64] = [:]
+        var section: String?
+        for line in contents.split(separator: "\n") {
+            if line.hasPrefix("=== "), line.hasSuffix(" ===") {
+                section = String(line.dropFirst(4).dropLast(4))
+            } else if let section, let mark = line.range(of: "  # ", options: .backwards) {
+                let note = line[mark.upperBound...].split(separator: ",")
+                guard !note.dropFirst().contains(where: { $0.hasPrefix(" counted under ") }),
+                    let size = note.first, let bytes = MoleOutput.lastSize(in: String(size))
+                else { continue }
+                sizes[section, default: 0] += bytes
+                folderSizes[Self.folder(of: line[..<mark.lowerBound]), default: 0] += bytes
+            }
+        }
+        for index in categories.indices { categories[index].measuredBytes = sizes[categories[index].name] ?? 0 }
+        folders = folderSizes.map { Item(label: $0.key, bytes: $0.value) }
+    }
+
+    /// Short name of the folder that explains a path: "Caches/bazel" for anything inside `~/Library/Caches/bazel`,
+    /// and the folder that contains it for the rest.
+    private static func folder(of path: Substring) -> String {
+        let parts = path.split(separator: "/")
+        let containers: Set<Substring> = ["Caches", "Logs", "Containers", "Group Containers", "Application Support"]
+        if let index = parts.firstIndex(where: containers.contains), index + 1 < parts.count {
+            return parts[index...(index + 1)].joined(separator: "/")
+        }
+        return parts.dropLast().suffix(2).joined(separator: "/")
     }
 
     private mutating func appendItem(_ text: String) {

@@ -29,6 +29,14 @@ public struct PreviewRun: Equatable, Sendable {
         }
     }
 
+    /// Reads the detailed list of a cleanup preview. Without it the chart uses the rows that Mole printed.
+    public mutating func loadDetails() {
+        guard clean.isComplete, let path = clean.detailsPath,
+            let contents = try? String(contentsOfFile: path, encoding: .utf8)
+        else { return }
+        clean.applyDetails(contents)
+    }
+
     /// A zero exit code is not enough: without Mole's summary the numbers would be incomplete.
     public mutating func end(exitCode: Int32, at date: Date = Date()) {
         guard phase == .running else { return }

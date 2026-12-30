@@ -1,0 +1,231 @@
+import BackSweepCore
+import SwiftUI
+
+/// The menu that opens from the menu bar.
+struct HomeView: View {
+    @ObservedObject var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if model.mole == nil {
+                MissingMoleView(model: model)
+            } else {
+                DiskCard(reclaimable: reclaimable)
+                VStack(spacing: 2) {
+                    ForEach(MoleTask.allCases, id: \.self) { task in
+                        MenuRow(title: task.previewTitle, symbol: "eye", action: { model.openPreview(task) }) {
+                            PreviewStatus(run: model.previews[task])
+                        }
+                    }
+                    Divider().padding(.vertical, 4)
+                    ForEach(MoleTask.allCases, id: \.self) { task in
+                        MenuRow(title: task.title, symbol: task.symbol, action: { model.openSession(task) }) {
+                            if runningTask == task {
+                                HStack(spacing: 6) {
+                                    Text("Running")
+                                    SweepIndicator().frame(width: 12, height: 12)
+                                }
+                            } else {
+                                Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
+                            }
+                        }
+                        .disabled(runningTask != nil && runningTask != task)
+                    }
+                }
+            }
+            footer
+        }
+        .padding(12)
+        .frame(width: 320)
+        .background(Theme.background)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            model.findMole()
+        }
+    }
+
+    private var runningTask: MoleTask? {
+        model.session?.phase == .running ? model.session?.task : nil
+    }
+
+    private var reclaimable: Int64? {
+        guard let run = model.previews[.clean], run.phase == .finished else { return nil }
+        return run.clean.totalBytes
+    }
+
+    private var footer: some View {
+        HStack {
+            Text("backSweep is not affiliated with Mole")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.secondaryText)
+            Spacer()
+            Button("Quit") { NSApp.terminate(nil) }
+                .buttonStyle(.plain)
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.secondaryText)
+                .keyboardShortcut("q")
+        }
+        .padding(.horizontal, 6)
+    }
+}
+
+/// How full the disk is, with the part that the last preview would free.
+private struct DiskCard: View {
+    let reclaimable: Int64?
+    @State private var disk = DiskSpace.current()
+
+    var body: some View {
+        if let disk {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: (reclaimable ?? disk.free).formattedSize)
+                            .font(.system(size: 26, weight: .semibold))
+                        (reclaimable == nil ? Text("free on this Mac") : Text("ready to clean"))
+                            .font(.system(size: 12))
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                    Spacer()
+                    if reclaimable != nil {
+                        Text("\(disk.free.formattedSize) free")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                }
+                GeometryReader { geometry in
+                    let freed = min(reclaimable ?? 0, disk.used)
+                    HStack(spacing: 2) {
+                        Rectangle().fill(Theme.rest).frame(width: width(disk.used - freed, in: geometry, of: disk))
+                        if freed > 0 {
+                            Rectangle().fill(Theme.accent)
+                                .frame(width: max(3, width(freed, in: geometry, of: disk)))
+                        }
+                        Rectangle().fill(Theme.track)
+                    }
+                    .clipShape(Capsule())
+                }
+                .frame(height: 8)
+            }
+            .card()
+            .accessibilityElement(children: .combine)
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+                self.disk = DiskSpace.current()
+            }
+        }
+    }
+
+    private func width(_ bytes: Int64, in geometry: GeometryProxy, of disk: DiskSpace) -> CGFloat {
+        geometry.size.width * CGFloat(bytes) / CGFloat(disk.total)
+    }
+}
+
+private struct DiskSpace {
+    let total: Int64
+    let free: Int64
+    var used: Int64 { total - free }
+
+    static func current() -> DiskSpace? {
+        let keys: Set<URLResourceKey> = [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]
+        guard let values = try? FileManager.default.homeDirectoryForCurrentUser.resourceValues(forKeys: keys),
+            let total = values.volumeTotalCapacity, total > 0,
+            let free = values.volumeAvailableCapacityForImportantUsage
+        else { return nil }
+        return DiskSpace(total: Int64(total), free: min(free, Int64(total)))
+    }
+}
+
+private struct MenuRow<Trailing: View>: View {
+    let title: LocalizedStringKey
+    let symbol: String
+    let action: () -> Void
+    @ViewBuilder let trailing: Trailing
+
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: symbol)
+                    .font(.system(size: 13, weight: .medium))
+                    .frame(width: 20)
+                Text(title).font(.system(size: 13, weight: .medium))
+                Spacer()
+                trailing.font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 36)
+            .background(isHovered ? Theme.hover : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .opacity(isEnabled ? 1 : 0.4)
+        .onHover { isHovered = $0 && isEnabled }
+        .animation(.easeOut(duration: 0.15), value: isHovered)
+    }
+}
+
+private struct PreviewStatus: View {
+    let run: PreviewRun?
+
+    var body: some View {
+        switch run?.phase {
+        case nil, .cancelled:
+            Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
+        case .running:
+            HStack(spacing: 6) {
+                Text("Running")
+                SweepIndicator().frame(width: 12, height: 12)
+            }
+        case .failed:
+            Label("Failed", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.critical)
+        case .finished:
+            HStack(spacing: 5) {
+                if let run { summary(of: run) }
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
+            }
+        }
+    }
+
+    private func summary(of run: PreviewRun) -> Text {
+        switch run.task {
+        case .clean: Text(verbatim: run.clean.totalBytes.formattedSize)
+        case .optimize: Text("\(run.optimize.outcomes[.applied] ?? 0) changes")
+        }
+    }
+}
+
+private struct MissingMoleView: View {
+    @ObservedObject var model: AppModel
+    @State private var isCopied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Mole is not installed", systemImage: "shippingbox")
+                .font(.system(size: 14, weight: .semibold))
+            Text(
+                "backSweep uses the mo command that you install with Homebrew. Copy this line, paste it in Terminal and come back."
+            )
+            .font(.system(size: 12))
+            .foregroundStyle(Theme.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Text(verbatim: MoleLocator.installCommand)
+                    .font(.system(size: 12, design: .monospaced))
+                    .textSelection(.enabled)
+                Spacer()
+                Button(action: copy) {
+                    Label(isCopied ? "Copied" : "Copy", systemImage: isCopied ? "checkmark" : "doc.on.doc")
+                }
+                .buttonStyle(ActionButtonStyle(kind: .primary))
+            }
+            Button("Check again") { model.findMole() }.buttonStyle(ActionButtonStyle())
+        }
+        .card()
+    }
+
+    private func copy() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(MoleLocator.installCommand, forType: .string)
+        isCopied = true
+    }
+}

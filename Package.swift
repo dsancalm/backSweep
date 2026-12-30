@@ -7,6 +7,6 @@ let package = Package(
     targets: [
         .target(name: "BackSweepCore"),
         .executableTarget(name: "BackSweep", dependencies: ["BackSweepCore"]),
-        .testTarget(name: "BackSweepCoreTests", dependencies: ["BackSweepCore"]),
+        .testTarget(name: "BackSweepCoreTests", dependencies: ["BackSweepCore"], exclude: ["Fixtures"]),
     ]
 )

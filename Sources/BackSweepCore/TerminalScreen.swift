@@ -224,7 +224,8 @@ public struct TerminalScreen: Sendable {
         case "F": moveCursor(row: cursorRow - count, column: 0)
         case "G": moveCursor(row: cursorRow, column: count - 1)
         case "H", "f":
-            moveCursor(row: min(max(first, 1), rows) - 1, column: min(max(values.dropFirst().first ?? 1, 1), columns) - 1)
+            moveCursor(
+                row: min(max(first, 1), rows) - 1, column: min(max(values.dropFirst().first ?? 1, 1), columns) - 1)
         case "J": eraseDisplay(first)
         case "K": eraseLine(top + cursorRow, mode: first)
         case "m": applyStyle(values.isEmpty ? [0] : values)

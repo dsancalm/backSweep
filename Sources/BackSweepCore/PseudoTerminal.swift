@@ -36,8 +36,8 @@
             defer {
                 free(path)
                 free(home)
-                argv.forEach { free($0) }
-                envp.forEach { free($0) }
+                for argument in argv { free(argument) }
+                for variable in envp { free(variable) }
             }
 
             var size = winsize(ws_row: UInt16(rows), ws_col: UInt16(columns), ws_xpixel: 0, ws_ypixel: 0)

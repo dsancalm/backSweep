@@ -1,7 +1,7 @@
 import Foundation
 
 public enum ChartStyle: String, CaseIterable, Sendable { case ring, bars }
-public enum ChartGrouping: String, CaseIterable, Sendable { case category, item }
+public enum ChartGrouping: String, CaseIterable, Sendable { case category, folder }
 
 /// Parts of the cleanup preview chart, largest first.
 public struct Breakdown: Equatable, Sendable {
@@ -23,10 +23,13 @@ public struct Breakdown: Equatable, Sendable {
         let parts: [(name: String, bytes: Int64)]
         switch grouping {
         case .category: parts = report.categories.map { ($0.name, $0.bytes) }
-        case .item: parts = report.categories.flatMap(\.items).map { ($0.label, $0.bytes) }
+        case .folder:
+            // While Mole is still working there is no list of folders yet, only the rows it prints.
+            let items = report.folders.isEmpty ? report.categories.flatMap(\.items) : report.folders
+            parts = items.map { ($0.label, $0.bytes) }
         }
 
-        let ranked = parts.filter { $0.bytes > 0 }.sorted { $0.bytes > $1.bytes }
+        let ranked = parts.filter { $0.bytes > 0 }.sorted { ($1.bytes, $0.name) < ($0.bytes, $1.name) }
         let named = ranked.prefix(Self.maximumNamedSlices).filter { $0.bytes >= minimumBytes }
         let rest = ranked.dropFirst(named.count).reduce(0) { $0 + $1.bytes }
 

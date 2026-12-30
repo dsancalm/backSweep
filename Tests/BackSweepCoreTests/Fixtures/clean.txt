@@ -1,0 +1,83 @@
+
+Clean Your Mac
+
+Dry Run Mode, Preview only, no deletions
+
+✓ Admin access available, system preview included
+
+⚙ Apple Silicon | Free space: 47.43GB
+⚙ Whitelist: 29 core patterns active
+
+➤ System
+  ✓ System crash reports
+  ✓ System logs
+  ✓ System diagnostic logs
+  ✓ Power logs
+
+➤ User essentials
+  ○ User app cache · 12 items, 291.1MB dry
+  ○ User app logs · 9 items, 106KB dry
+
+➤ App caches
+  ○ Siri suggestions cache · 10 items, 66KB dry
+  ○ Geod temp files · 7 items, 1.0MB dry
+  ○ macOS Help system cache · 11 items, 40.2MB dry
+  ○ Maps geo tile cache · 5 items, 38.7MB dry
+  ○ Memoji picker cache · 40.4MB dry
+  ○ Apple Media Services cache · 5 items, 3.1MB dry
+  ○ Parsecd cache · 15 items, 17.1MB dry
+
+➤ Browsers
+  ✓ Nothing to clean
+
+➤ Cloud & Office
+  ✓ Nothing to clean
+
+➤ Developer tools
+  ○ npm cache · would clean
+  ○ npm logs · 2 items, 8KB dry
+  ○ Corepack cache · would clean
+  ○ pip cache · would clean
+  ○ Azure CLI logs · 8KB dry
+  ⊙ Android NDK versions · 3 · 27.3.13750724 and 28.2.13676358 besides 29.0.14206865 · ~/Library/Android/sdk/ndk
+  ◎ Xcode Simulator system cache · skipped (process state unknown)
+  ○ Android SDK cache · 42 items, 3.8MB dry
+  ○ Swift package manager library cache · 45KB dry
+  ○ Clang module cache · 109.4MB dry
+  ○ CoreSimulator logs · 70KB dry
+  ○ Homebrew cache · 2 items, 5.3MB dry
+
+➤ Apps & utilities
+  ✓ Nothing to clean
+
+➤ Virtualization
+  ✓ Nothing to clean
+
+➤ Application Support
+  ✓ Nothing to clean
+
+➤ App leftovers
+  ✓ Nothing to clean
+
+➤ Apple Silicon updates
+  ✓ Nothing to clean
+
+➤ Device backups & firmware
+  ✓ Nothing to clean
+
+➤ Time Machine
+  ✓ Nothing to clean
+
+➤ Large files
+  ⊙ Simulator data · 1.71GB · 132 simulators · ~/Library/Developer/CoreSimulator/Devices
+
+➤ Project artifacts
+  ✓ Nothing to clean
+
+
+======================================================================
+Dry run complete - no changes made
+Potential space: 817.9MB · 233 items
+Detailed file list: /Users/runner/.config/mole/clean-list.txt
+======================================================================
+

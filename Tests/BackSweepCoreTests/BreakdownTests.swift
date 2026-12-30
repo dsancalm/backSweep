@@ -5,7 +5,7 @@ import XCTest
 final class BreakdownTests: XCTestCase {
     private func report(_ lines: String...) -> CleanReport {
         var report = CleanReport()
-        lines.forEach { report.consume($0) }
+        for line in lines { report.consume(line) }
         return report
     }
 
@@ -18,17 +18,17 @@ final class BreakdownTests: XCTestCase {
         XCTAssertEqual(slices.map(\.bytes), [1_000_000_000, 100_000_000])
     }
 
-    func testGroupingByItemShowsEachRow() {
+    func testShowsThePrintedRowsUntilTheListOfFoldersIsReady() {
         let report = report("➤ Browsers", "  ○ Chrome · 2.0MB dry", "  ○ Safari · 5.0MB dry")
-        let slices = Breakdown(report: report, grouping: .item, minimumBytes: 0).slices
+        let slices = Breakdown(report: report, grouping: .folder, minimumBytes: 0).slices
         XCTAssertEqual(slices.map(\.name), ["Safari", "Chrome"])
     }
 
     func testMinimumSizeMovesSmallPartsToTheRestWithoutLosingBytesOrColors() {
         let report = report(
             "➤ Browsers", "  ○ Chrome · 900.0MB dry", "  ○ Safari · 90.0MB dry", "  ○ Arc · 9.0MB dry")
-        let all = Breakdown(report: report, grouping: .item, minimumBytes: 0)
-        let filtered = Breakdown(report: report, grouping: .item, minimumBytes: 100_000_000)
+        let all = Breakdown(report: report, grouping: .folder, minimumBytes: 0)
+        let filtered = Breakdown(report: report, grouping: .folder, minimumBytes: 100_000_000)
         XCTAssertEqual(filtered.slices.map(\.name), ["Chrome", nil])
         XCTAssertEqual(filtered.totalBytes, all.totalBytes)
         XCTAssertEqual(filtered.slices.first?.id, all.slices.first?.id)
@@ -38,7 +38,7 @@ final class BreakdownTests: XCTestCase {
         var report = CleanReport()
         report.consume("➤ Developer tools")
         for index in 1...10 { report.consume("  ○ Tool \(index) · \(index).0MB dry") }
-        let breakdown = Breakdown(report: report, grouping: .item, minimumBytes: 0)
+        let breakdown = Breakdown(report: report, grouping: .folder, minimumBytes: 0)
         XCTAssertEqual(breakdown.slices.count, Breakdown.maximumNamedSlices + 1)
         XCTAssertNil(breakdown.slices.last?.name)
         XCTAssertEqual(breakdown.totalBytes, 55_000_000)
