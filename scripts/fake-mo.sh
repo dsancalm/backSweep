@@ -31,7 +31,7 @@ fi
 for section in "User essentials" "App caches" "Browsers" "Cloud & Office" "Developer tools" "Apps & utilities" \
     "Virtualization" "Application Support" "App leftovers"; do
     printf '%s➤ %s%s\n' "$purple" "$section" "$reset"
-    for frame in '|' '/' '-' '\' '|' '/'; do
+    for frame in '|' '/' '-' $'\\' '|' '/'; do
         printf '\r  %s Scanning...\033[K' "$frame"
         sleep 0.08
     done

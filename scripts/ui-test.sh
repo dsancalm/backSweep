@@ -18,7 +18,7 @@ shot() { screencapture -x "$out/$1.png"; }
 # wait_for <seconds> <text>: waits until the text is on screen.
 wait_for() {
     local limit=$((SECONDS + $1))
-    until ui has "$2" | grep -q true; do
+    until [[ "$(ui has "$2")" == true ]]; do
         if ((SECONDS > limit)); then
             echo "Not found on screen: $2" >&2
             ui dump >&2 || true
