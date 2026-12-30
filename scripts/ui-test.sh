@@ -273,7 +273,7 @@ do_ui open
 sleep 1
 
 # Mole can disappear while a bubble is open. The preview has to say so instead of waiting for it.
-do_ui press "Clean"
+do_ui press "Optimize"
 wait_for 5 "See the preview first"
 sudo rm "$mo"
 do_ui press "See the preview first"
