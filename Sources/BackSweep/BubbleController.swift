@@ -115,7 +115,8 @@ private final class BubblePanel: NSPanel {
         isOpaque = false
         backgroundColor = .clear
         hasShadow = false
-        level = .popUpMenu
+        // Above the windows of other apps and below the questions of macOS, such as the one about permissions.
+        level = .floating
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         isReleasedWhenClosed = false
         hidesOnDeactivate = false

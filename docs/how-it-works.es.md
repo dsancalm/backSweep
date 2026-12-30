@@ -24,7 +24,7 @@ El comando se ejecuta en un terminal dentro de la burbuja (un pseudoterminal de 
 
 ## Las cifras
 
-El total es el que escribe Mole. Si Mole no ha podido medirlo todo le añade un `+`, y backSweep también lo muestra.
+El total es el que escribe Mole. Un `+` detrás indica que hay más: Mole lo añade cuando no ha podido medirlo todo, y backSweep también lo pone cuando Mole anuncia algo sin tamaño, como `npm cache · would clean`.
 
 Las partes del gráfico salen de la lista detallada que Mole deja en `~/.config/mole/clean-list.txt`, porque algunas líneas de la pantalla no llevan tamaño. Mientras la vista previa sigue en marcha esa lista todavía no existe y las partes se suman desde las líneas de la pantalla, así que pueden cambiar al final.
 

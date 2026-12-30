@@ -1,6 +1,6 @@
 // Small remote control for the interface test. It reads the app through the accessibility API, as VoiceOver does,
 // so a control without a name is also a failure here.
-// Usage: ui open | press <name> | doubleclick <name> | has <text> | type <text> | quit | window | dump
+// Usage: ui open | press <name> | doubleclick <name> | has <text> | type <text> | quit | window | order | dump
 import AppKit
 
 func attribute(_ element: AXUIElement, _ name: String) -> Any? {
@@ -121,6 +121,14 @@ case "window":
     }
     guard let window = windows.max(by: { area($0) < area($1) }) else { fail("There is no window") }
     print(window[kCGWindowNumber as String] ?? "")
+case "order":
+    // Owner of the windows from front to back, to see what covers what. Icons and menu bars are left out.
+    let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+    for window in list {
+        let bounds = window[kCGWindowBounds as String] as? [String: CGFloat] ?? [:]
+        guard bounds["Height"] ?? 0 > 60, bounds["Width"] ?? 0 > 60 else { continue }
+        print(window[kCGWindowOwnerName as String] ?? "", window[kCGWindowLayer as String] ?? "", bounds)
+    }
 case "dump":
     for element in everything {
         var names: CFArray?
@@ -128,5 +136,5 @@ case "dump":
         print(role(element), text(element), role(element) == kAXButtonRole ? "\(names as? [String] ?? [])" : "")
     }
 default:
-    fail("Usage: ui open | press <name> | doubleclick <name> | has <text> | type <text> | quit | window | dump")
+    fail("Unknown command. The first lines of this file list them.")
 }

@@ -20,8 +20,9 @@ public struct CleanReport: Equatable, Sendable {
     public private(set) var categories: [Category] = []
     /// Section Mole is scanning. It is also the last one once the command ends.
     public private(set) var currentSection: String?
-    /// Mole could not measure everything, so the total is a minimum.
-    public private(set) var isPartial = false
+    /// The total is a minimum: Mole says so with a "+", or it announced something with no size, such as
+    /// "npm cache · would clean".
+    public var isPartial: Bool { isAnnouncedTotalPartial || hasUnmeasuredRow }
     /// System caches need administrator access, and a preview never asks for it.
     public private(set) var excludesSystemCaches = false
     /// Mole printed the summary of a finished preview.
@@ -32,13 +33,15 @@ public struct CleanReport: Equatable, Sendable {
     public private(set) var folders: [Item] = []
 
     private var announcedTotal: Int64?
+    private var isAnnouncedTotalPartial = false
+    private var hasUnmeasuredRow = false
 
     public init() {}
 
     /// Mole's own total when it has printed one. It discounts paths counted twice, so it wins over the sum of rows.
     public var totalBytes: Int64 { announcedTotal ?? categories.reduce(0) { $0 + $1.bytes } }
 
-    /// Mole prints "0B+" when it found something and could not measure it, and that is not an empty result.
+    /// Something that Mole found and could not measure is not an empty result.
     public var foundNothing: Bool { totalBytes == 0 && !isPartial }
 
     public mutating func consume(_ rawLine: String) {
@@ -54,7 +57,7 @@ public struct CleanReport: Equatable, Sendable {
             isComplete = true
         } else if let range = line.range(of: "Potential space: ") {
             let value = line[range.upperBound...].prefix { $0 != " " }
-            isPartial = value.hasSuffix("+")
+            isAnnouncedTotalPartial = value.hasSuffix("+")
             announcedTotal = MoleOutput.lastSize(in: String(value.filter { $0 != "+" }))
         } else if let range = line.range(of: "Detailed file list: ") {
             detailsPath = String(line[range.upperBound...])
@@ -101,7 +104,11 @@ public struct CleanReport: Equatable, Sendable {
     }
 
     private mutating func appendItem(_ text: String) {
-        guard !categories.isEmpty, let bytes = MoleOutput.lastSize(in: text), bytes > 0 else { return }
+        guard let bytes = MoleOutput.lastSize(in: text) else {
+            if !text.contains("would skip") { hasUnmeasuredRow = true }
+            return
+        }
+        guard !categories.isEmpty, bytes > 0 else { return }
         let label =
             text.range(of: " · ", options: .backwards).map { text[..<$0.lowerBound] }
             ?? text.prefix { $0 != "," }

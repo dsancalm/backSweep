@@ -25,7 +25,8 @@ final class ReportTests: XCTestCase {
     func testReadsTheTotalThatMoleAnnounces() throws {
         let report = try cleanReport()
         XCTAssertTrue(report.isComplete)
-        XCTAssertFalse(report.isPartial)
+        // The rows of npm, Corepack and pip have no size, so there is more than Mole adds up.
+        XCTAssertTrue(report.isPartial)
         XCTAssertEqual(report.totalBytes, 817_900_000)
         XCTAssertEqual(report.detailsPath, "/Users/runner/.config/mole/clean-list.txt")
     }
@@ -89,6 +90,9 @@ final class ReportTests: XCTestCase {
 
     func testFoundButNotMeasuredIsNotTheSameAsNothing() {
         XCTAssertFalse(report("Potential space: 0B+ · 3 items").foundNothing)
+        // Mole says "system already clean" after these rows, and a real cleanup would still run them.
+        XCTAssertFalse(report("➤ Developer tools", "  ○ npm cache · would clean").foundNothing)
+        XCTAssertTrue(report("➤ Developer tools", "  ○ pip cache · would skip (whitelist)").foundNothing)
         XCTAssertTrue(report("Potential space: 0B · 0 items").foundNothing)
     }
 

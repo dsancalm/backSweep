@@ -20,18 +20,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Quitting closes the terminal, and that would cut a cleanup in half.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard let session = model.runningSession else { return .terminateNow }
-        // The bubble is above every other window and would cover the question.
-        model.closeBubble()
+        guard model.runningSession != nil else { return .terminateNow }
         let alert = NSAlert()
         alert.messageText = String(localized: "Mole is still running")
         alert.informativeText = String(localized: "If you quit now, the current operation stops halfway.")
         alert.addButton(withTitle: String(localized: "Keep running"))
         alert.addButton(withTitle: String(localized: "Quit anyway")).hasDestructiveAction = true
         NSApp.activate(ignoringOtherApps: true)
-        guard alert.runModal() == .alertFirstButtonReturn else { return .terminateNow }
-        model.openSession(session.task)
-        return .terminateCancel
+        return alert.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
     }
 
     func applicationWillTerminate(_ notification: Notification) {

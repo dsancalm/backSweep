@@ -53,6 +53,17 @@ start() {
     sleep 4
 }
 
+# The first time, macOS asks whether the app can control other apps. The bubble must not cover the question.
+start -AppleLanguages '(en)' -AppleLocale en_US
+do_ui open
+wait_for 10 "Cleanup preview"
+do_ui press "Cleanup preview"
+wait_for 120 "Nothing was changed"
+shot 0-permission
+ui order
+pkill -x backSweep || true
+killall UserNotificationCenter || true
+
 # macOS asks once whether the app can control other apps. Nobody can answer here, so the answer is written before.
 tcc="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 for target in com.apple.systemevents com.apple.finder; do
@@ -194,7 +205,7 @@ do_ui type "h"
 wait_for 5 "What you type now is hidden"
 shot 11-clean-typed
 [[ "$(ui has "Skip system caches")" == false ]] || { echo "Skip is still offered" >&2; failures=$((failures + 1)); }
-# The question before quitting must not be under the bubble, and the bubble comes back when Mole goes on.
+# The question before quitting must not be under the bubble.
 do_ui quit
 wait_for 5 "Mole is still running"
 sleep 1
