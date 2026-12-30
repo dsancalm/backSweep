@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/backSweep.app for Apple silicon and Intel.
+# Builds build/backSweep.app for Apple silicon.
 # Usage: scripts/build-app.sh [version]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -8,8 +8,8 @@ version="${1:-0.0.0}"
 app=build/backSweep.app
 contents="$app/Contents"
 
-swift build -c release --arch arm64 --arch x86_64 --product BackSweep
-binary="$(swift build -c release --arch arm64 --arch x86_64 --product BackSweep --show-bin-path)/BackSweep"
+swift build -c release --arch arm64 --product BackSweep
+binary="$(swift build -c release --arch arm64 --product BackSweep --show-bin-path)/BackSweep"
 
 rm -rf "$app"
 mkdir -p "$contents/MacOS" "$contents/Resources"

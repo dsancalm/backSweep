@@ -6,14 +6,14 @@ import XCTest
 /// or it tries to launch something that is not Mole.
 final class MoleLocatorTests: XCTestCase {
     private var root: URL!
-    private var appleSilicon: URL!
-    private var intel: URL!
+    private var homebrew: URL!
+    private var usrLocal: URL!
 
     override func setUpWithError() throws {
         root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        appleSilicon = root.appendingPathComponent("opt/homebrew/bin")
-        intel = root.appendingPathComponent("usr/local/bin")
-        for directory in [appleSilicon!, intel!] {
+        homebrew = root.appendingPathComponent("opt/homebrew/bin")
+        usrLocal = root.appendingPathComponent("usr/local/bin")
+        for directory in [homebrew!, usrLocal!] {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
     }
@@ -22,7 +22,7 @@ final class MoleLocatorTests: XCTestCase {
         try FileManager.default.removeItem(at: root)
     }
 
-    private var locator: MoleLocator { MoleLocator(directories: [appleSilicon.path, intel.path]) }
+    private var locator: MoleLocator { MoleLocator(directories: [homebrew.path, usrLocal.path]) }
 
     private func install(in directory: URL, permissions: Int = 0o755) throws {
         let created = FileManager.default.createFile(
@@ -31,24 +31,24 @@ final class MoleLocatorTests: XCTestCase {
         XCTAssertTrue(created)
     }
 
-    func testLooksInBothHomebrewPrefixesBecauseAppsDoNotInheritTheShellPath() {
+    func testLooksInBothFoldersBecauseAppsDoNotInheritTheShellPath() {
         XCTAssertEqual(MoleLocator.defaultDirectories, ["/opt/homebrew/bin", "/usr/local/bin"])
     }
 
-    func testFindsMoleOnAppleSilicon() throws {
-        try install(in: appleSilicon)
-        XCTAssertEqual(locator.locate()?.path, appleSilicon.appendingPathComponent("mo").path)
+    func testFindsMoleFromHomebrew() throws {
+        try install(in: homebrew)
+        XCTAssertEqual(locator.locate()?.path, homebrew.appendingPathComponent("mo").path)
     }
 
-    func testFindsMoleOnIntel() throws {
-        try install(in: intel)
-        XCTAssertEqual(locator.locate()?.path, intel.appendingPathComponent("mo").path)
+    func testFindsMoleFromItsOwnInstaller() throws {
+        try install(in: usrLocal)
+        XCTAssertEqual(locator.locate()?.path, usrLocal.appendingPathComponent("mo").path)
     }
 
-    func testPrefersTheNativeHomebrewWhenBothAreInstalled() throws {
-        try install(in: intel)
-        try install(in: appleSilicon)
-        XCTAssertEqual(locator.locate()?.path, appleSilicon.appendingPathComponent("mo").path)
+    func testPrefersHomebrewWhenBothAreInstalled() throws {
+        try install(in: usrLocal)
+        try install(in: homebrew)
+        XCTAssertEqual(locator.locate()?.path, homebrew.appendingPathComponent("mo").path)
     }
 
     func testReportsNothingWhenMoleIsNotInstalled() {
@@ -60,15 +60,15 @@ final class MoleLocatorTests: XCTestCase {
     }
 
     func testSkipsAFileThatCannotBeExecuted() throws {
-        try install(in: appleSilicon, permissions: 0o644)
+        try install(in: homebrew, permissions: 0o644)
         XCTAssertNil(locator.locate())
-        try install(in: intel)
-        XCTAssertEqual(locator.locate()?.path, intel.appendingPathComponent("mo").path)
+        try install(in: usrLocal)
+        XCTAssertEqual(locator.locate()?.path, usrLocal.appendingPathComponent("mo").path)
     }
 
     func testSkipsADirectoryNamedMo() throws {
         try FileManager.default.createDirectory(
-            at: appleSilicon.appendingPathComponent("mo"), withIntermediateDirectories: false)
+            at: homebrew.appendingPathComponent("mo"), withIntermediateDirectories: false)
         XCTAssertNil(locator.locate())
     }
 
@@ -76,7 +76,7 @@ final class MoleLocatorTests: XCTestCase {
         let cellar = root.appendingPathComponent("Cellar")
         try FileManager.default.createDirectory(at: cellar, withIntermediateDirectories: true)
         try install(in: cellar)
-        let link = appleSilicon.appendingPathComponent("mo")
+        let link = homebrew.appendingPathComponent("mo")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: cellar.appendingPathComponent("mo"))
         XCTAssertEqual(locator.locate()?.path, link.path)
 

@@ -74,7 +74,7 @@ La primera versión de backSweep se construyó sin consultar cada paso con el re
 ### Pruebas en macOS 15
 
 * **Decisión:** la CI usa solo macOS 15.
-* **Motivo:** el trabajo de macOS 14 se canceló al empezar y el de macOS 26 no salió de la cola.
+* **Motivo:** al montar la CI, el trabajo de macOS 14 se canceló al empezar y el de macOS 26 no salió de la cola.
 * **Impacto:** la app se compila para macOS 13, pero no se ha probado en 13, 14 ni 26.
 * **Alternativa:** añadir esas versiones cuando haya máquinas disponibles.
 

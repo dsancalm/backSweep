@@ -10,7 +10,7 @@ La aplicación se construye mediante el siguiente comando.
 
 `scripts/build-app.sh`
 
-Este comando genera `build/backSweep.app`, para Apple silicon e Intel, con una firma ad hoc. Se le puede agregar un número de versión como parámetro, por ejemplo `scripts/build-app.sh 1.2.0`. Sin él, la versión es `0.0.0`.
+Este comando genera `build/backSweep.app`, para Apple silicon, con una firma ad hoc. Se le puede agregar un número de versión como parámetro, por ejemplo `scripts/build-app.sh 1.2.0`. Sin él, la versión es `0.0.0`.
 
 ## Pruebas
 

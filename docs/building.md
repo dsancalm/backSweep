@@ -10,7 +10,7 @@ The application is built with the following command.
 
 `scripts/build-app.sh`
 
-This command generates `build/backSweep.app`, for Apple silicon and Intel, with an ad hoc signature. A version number can be added as a parameter, for example `scripts/build-app.sh 1.2.0`. Without it the version is `0.0.0`.
+This command generates `build/backSweep.app`, for Apple silicon, with an ad hoc signature. A version number can be added as a parameter, for example `scripts/build-app.sh 1.2.0`. Without it the version is `0.0.0`.
 
 ## Tests
 

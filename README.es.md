@@ -38,14 +38,14 @@ Mole se usa desde el terminal. backSweep es para quien quiere el mismo resultado
 
 ## Requisitos
 
-* macOS 13 o posterior, con Apple silicon o Intel. Las pruebas automáticas se ejecutan en macOS 15.
+* macOS 13 o posterior, en un Mac con Apple silicon (M1 o posterior). No funciona en Intel. Las pruebas automáticas se ejecutan en macOS 15.
 * Mole, instalado con [Homebrew](https://brew.sh). Si backSweep no lo encuentra, ofrece este comando para copiarlo:
 
 ```sh
 brew install mole
 ```
 
-backSweep busca `mo` en `/opt/homebrew/bin` y `/usr/local/bin`.
+backSweep busca `mo` en `/opt/homebrew/bin`, donde lo deja Homebrew, y en `/usr/local/bin`, la carpeta del instalador propio de Mole.
 
 ## Instalación
 
