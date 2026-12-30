@@ -66,7 +66,18 @@ case "press":
 case "has":
     print(everything.contains { text($0).contains(operand) })
 case "type":
+    // An accented e is typed with its dead key, and ⌘ stands for Command-A, which must not write anything.
+    let keys: [Character: [CGEventFlags]] = ["é": [.maskAlternate, []], "⌘": [.maskCommand]]
     for character in operand + "\r" {
+        for flags in keys[character] ?? [] {
+            for isDown in [true, false] {
+                let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "é" ? 14 : 0, keyDown: isDown)
+                event?.flags = flags
+                event?.post(tap: .cghidEventTap)
+                usleep(20_000)
+            }
+        }
+        if keys[character] != nil { continue }
         for isDown in [true, false] {
             let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "\r" ? 36 : 0, keyDown: isDown)
             var codes = Array(String(character).utf16)

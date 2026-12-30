@@ -19,7 +19,7 @@ if [[ -z "$choice" ]]; then
     printf '%s➤%s Enter your credentials:\nPassword:' "$purple" "$reset"
     IFS= read -rs password
     printf '\n'
-    if [[ "$password" == "test-password" ]]; then
+    if [[ "$password" == "test-passwordé" ]]; then
         printf '%s✓%s Admin access granted\n\n' "$green" "$reset"
     else
         printf 'Authentication failed, continuing with user-level cleanup\n\n'

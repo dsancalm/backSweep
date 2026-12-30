@@ -38,6 +38,9 @@ public struct CleanReport: Equatable, Sendable {
     /// Mole's own total when it has printed one. It discounts paths counted twice, so it wins over the sum of rows.
     public var totalBytes: Int64 { announcedTotal ?? categories.reduce(0) { $0 + $1.bytes } }
 
+    /// Mole prints "0B+" when it found something and could not measure it, and that is not an empty result.
+    public var foundNothing: Bool { totalBytes == 0 && !isPartial }
+
     public mutating func consume(_ rawLine: String) {
         let line = MoleOutput.stripANSI(rawLine)
         if let section = MoleOutput.heading(in: line) {
@@ -80,6 +83,8 @@ public struct CleanReport: Equatable, Sendable {
                 folderSizes[Self.folder(of: line[..<mark.lowerBound]), default: 0] += bytes
             }
         }
+        // An empty list, or one that Mole writes in another way, must not erase what the rows said.
+        guard !sizes.isEmpty else { return }
         for index in categories.indices { categories[index].measuredBytes = sizes[categories[index].name] ?? 0 }
         folders = folderSizes.map { Item(label: $0.key, bytes: $0.value) }
     }

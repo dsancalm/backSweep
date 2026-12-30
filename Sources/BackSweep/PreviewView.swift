@@ -46,11 +46,6 @@ struct PreviewView: View {
         run.clean.totalBytes > 0 || !run.optimize.steps.isEmpty
     }
 
-    private var hasFailed: Bool {
-        if case .failed = run.phase { return true }
-        return false
-    }
-
     private var status: Text {
         switch run.phase {
         case .running:
@@ -102,8 +97,8 @@ struct PreviewView: View {
                 Button("Cancel") { model.cancelPreview(task) }.buttonStyle(ActionButtonStyle())
             } else {
                 Button("Repeat") { model.startPreview(task) }
-                    .buttonStyle(ActionButtonStyle(kind: hasFailed ? .primary : .secondary))
-                if !hasFailed {
+                    .buttonStyle(ActionButtonStyle(kind: run.hasFailed ? .primary : .secondary))
+                if !run.hasFailed {
                     Button(task == .clean ? "Clean…" : "Optimize…") { model.openSession(task) }
                         .buttonStyle(ActionButtonStyle(kind: .primary))
                 }
@@ -116,7 +111,11 @@ private struct CleanResult: View {
     let run: PreviewRun
 
     var body: some View {
-        if run.phase == .finished, run.clean.totalBytes == 0 {
+        if run.phase == .finished, run.clean.totalBytes == 0, run.clean.isPartial {
+            EmptyResult(
+                symbol: "questionmark.circle", color: Theme.warning, title: "Size unknown",
+                detail: "Mole found things to clean, but it could not measure them. They are in the full output.")
+        } else if run.phase == .finished, run.clean.foundNothing {
             EmptyResult(
                 symbol: "checkmark.seal", title: "Nothing to clean",
                 detail: "Mole did not find anything worth removing.")
@@ -236,14 +235,15 @@ extension OptimizeReport.Outcome {
 
 private struct EmptyResult: View {
     let symbol: String
+    var color = Theme.success
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol).font(.system(size: 34)).foregroundStyle(Theme.success)
+            Image(systemName: symbol).font(.system(size: 34)).foregroundStyle(color)
             Text(title).font(.system(size: 15, weight: .semibold))
-            Text(detail).font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+            Text(detail).font(.system(size: 12)).foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 48)

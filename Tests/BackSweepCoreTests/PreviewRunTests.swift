@@ -20,6 +20,17 @@ final class PreviewRunTests: XCTestCase {
         XCTAssertEqual(run.phase, .failed(exitCode: 1))
     }
 
+    /// Mole returns 1 when a single check fails, for example without network, and still prints the whole summary.
+    func testAnOptimizationWithItsSummaryIsFinishedEvenIfACheckFailed() {
+        var run = PreviewRun(task: .optimize)
+        for line in ["➤ Network", "Dry Run Complete", "Would apply 4 optimizations", "13 unchanged | 1 failed"] {
+            run.consume(line: line)
+        }
+        run.end(exitCode: 1)
+        XCTAssertEqual(run.phase, .finished)
+        XCTAssertEqual(run.optimize.outcomes[.failed], 1)
+    }
+
     func testFailsWhenTheSummaryIsMissingBecauseTheTotalWouldBeWrong() {
         var run = PreviewRun(task: .clean)
         run.consume(line: "➤ Browsers")

@@ -37,11 +37,13 @@ public struct PreviewRun: Equatable, Sendable {
         clean.applyDetails(contents)
     }
 
-    /// A zero exit code is not enough: without Mole's summary the numbers would be incomplete.
+    /// A zero exit code is not enough: without Mole's summary the numbers would be incomplete. An optimization
+    /// preview with its summary counts as finished whatever the code is, because Mole returns 1 when a single check
+    /// fails, and the summary already says which.
     public mutating func end(exitCode: Int32, at date: Date = Date()) {
         guard phase == .running else { return }
         let isComplete = task == .clean ? clean.isComplete : optimize.isComplete
-        phase = exitCode == 0 && isComplete ? .finished : .failed(exitCode: exitCode)
+        phase = isComplete && (exitCode == 0 || task == .optimize) ? .finished : .failed(exitCode: exitCode)
         endedAt = date
     }
 

@@ -9,6 +9,17 @@ final class LiveSession: ObservableObject {
         case running
         case finished(exitCode: Int32)
         case failed(String)
+
+        /// Control-C and a termination signal are the user's own doing.
+        var wasStopped: Bool { self == .finished(exitCode: 130) || self == .finished(exitCode: 143) }
+
+        var hasFailed: Bool {
+            switch self {
+            case .ready, .running: false
+            case .finished(let code): code != 0 && !wasStopped
+            case .failed: true
+            }
+        }
     }
 
     let task: MoleTask

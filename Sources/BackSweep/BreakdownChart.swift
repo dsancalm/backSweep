@@ -44,7 +44,7 @@ struct BreakdownChart: View {
     private var isMeasuring: Bool { isRunning && report.totalBytes == 0 }
 
     private var total: Text {
-        Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
+        Text(verbatim: report.formattedTotal)
     }
 
     private var controls: some View {
@@ -190,4 +190,9 @@ private struct RingChart: View {
         let turn = (atan2(point.x - center.x, center.y - point.y) / (2 * .pi) + 1).truncatingRemainder(dividingBy: 1)
         return arcs.first { turn >= $0.start && turn <= $0.end }?.slice.id
     }
+}
+
+extension CleanReport {
+    /// As Mole writes it, with a plus sign when it is a minimum.
+    var formattedTotal: String { totalBytes.formattedSize + (isPartial ? "+" : "") }
 }

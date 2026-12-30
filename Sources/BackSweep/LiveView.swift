@@ -31,7 +31,7 @@ struct LiveView: View {
         case .finished(0):
             Text(Image(systemName: "checkmark.circle.fill")).foregroundColor(Theme.success) + Text(verbatim: " ")
                 + Text("Finished")
-        case .finished(130), .finished(143): Text("Stopped")
+        case .finished where session.phase.wasStopped: Text("Stopped")
         case .finished(let code): Text("Ended with code \(Int(code))")
         case .failed: Text("Could not start")
         }
@@ -70,8 +70,8 @@ struct LiveView: View {
     }
 
     private var headline: Text {
-        if session.task == .clean, let run = model.previews[.clean], run.phase == .finished {
-            return Text("Clean about \(run.clean.totalBytes.formattedSize)?")
+        if session.task == .clean, let run = model.previews[.clean], run.phase == .finished, run.clean.totalBytes > 0 {
+            return Text("Clean about \(run.clean.formattedTotal)?")
         }
         return session.task == .clean ? Text("Clean this Mac?") : Text("Optimize this Mac?")
     }

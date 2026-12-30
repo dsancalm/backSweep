@@ -36,6 +36,8 @@
 "Repeat" = "Repetir";
 "Clean…" = "Limpiar…";
 "Optimize…" = "Optimizar…";
+"Size unknown" = "Tamaño desconocido";
+"Mole found things to clean, but it could not measure them. They are in the full output." = "Mole ha encontrado cosas que limpiar, pero no ha podido medirlas. Están en la salida completa.";
 "Nothing to clean" = "No hay nada que limpiar";
 "Mole did not find anything worth removing." = "Mole no ha encontrado nada que merezca la pena borrar.";
 "System caches are not in this total. They need your password, and a preview never asks for it." = "Este total no incluye las cachés del sistema. Necesitan tu contraseña y una vista previa nunca la pide.";

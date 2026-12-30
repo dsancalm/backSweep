@@ -116,7 +116,7 @@ wait_for 10 "Continue with password"
 shot 8-clean-question
 do_ui press "Continue with password"
 wait_for 10 "What you type now is hidden"
-do_ui type "test-password"
+do_ui type "test⌘-passwordé"
 wait_for 10 "Admin access granted"
 shot 9-clean-running
 # The menu puts the bubble away, but the command goes on and can be shown again.
@@ -128,6 +128,23 @@ wait_for 30 "Cleanup complete"
 wait_for 5 "Finished"
 sleep 1
 shot 11-clean-finished
+do_ui press "Exit"
+
+# A command that ends while its bubble is away keeps the result until the user sees it.
+do_ui open
+sleep 1
+do_ui press "Optimize"
+wait_for 10 "Nothing has started yet"
+do_ui press "Optimize now"
+wait_for 10 "Skip system caches"
+do_ui press "Skip system caches"
+do_ui open
+wait_for 30 "Finished"
+shot 11-menu-after-optimizing
+do_ui press "Optimize"
+wait_for 5 "Cleanup complete"
+sleep 1
+shot 11-optimize-shown-again
 do_ui press "Exit"
 
 start -AppleLanguages '(es)' -AppleLocale es_ES

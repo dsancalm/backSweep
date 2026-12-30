@@ -12,6 +12,7 @@ final class AppModel: ObservableObject {
     private let locator = MoleLocator()
     private let bubble = BubbleController()
     private var processes: [MoleTask: PreviewProcess] = [:]
+    private var showsSession = false
 
     init() {
         findMole()
@@ -27,6 +28,7 @@ final class AppModel: ObservableObject {
     /// Opens the last result, or starts a preview when there is nothing useful to show.
     func openPreview(_ task: MoleTask) {
         if previews[task]?.phase != .running, previews[task]?.phase != .finished { startPreview(task) }
+        showsSession = false
         bubble.show(PreviewView(model: self, task: task), size: PreviewView.size) { [weak self] in
             self?.previews[task]?.phase != .running
         }
@@ -80,12 +82,14 @@ final class AppModel: ObservableObject {
     /// Opens the window where the real command runs. Nothing starts until the user confirms there.
     func openSession(_ task: MoleTask) {
         guard let mole else { return }
-        if session?.phase != .running {
+        // A command that ended while its bubble was away still has a result to show.
+        if session == nil || (session?.task != task && session?.phase != .running) {
             let session = LiveSession(task: task, executable: mole)
             session.onPhaseChange = { [weak self] in self?.sessionPhaseDidChange() }
             self.session = session
         }
         guard let session else { return }
+        showsSession = true
         bubble.show(LiveView(model: self, session: session), size: LiveView.size) { false }
     }
 
@@ -94,7 +98,9 @@ final class AppModel: ObservableObject {
     }
 
     private func bubbleDidClose() {
-        if session?.phase != .running { session = nil }
+        guard showsSession, session?.phase != .running else { return }
+        session = nil
+        updateIcon()
     }
 
     private func sessionPhaseDidChange() {
@@ -114,7 +120,7 @@ final class AppModel: ObservableObject {
     private func updateIcon() {
         if session?.phase == .running || previews.values.contains(where: { $0.phase == .running }) {
             icon.state = .running
-        } else if previews.values.contains(where: \.hasFailed) {
+        } else if session?.phase.hasFailed == true || previews.values.contains(where: \.hasFailed) {
             icon.state = .attention
         } else {
             icon.state = .idle

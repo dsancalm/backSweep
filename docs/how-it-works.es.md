@@ -8,7 +8,7 @@ backSweep no limpia nada por sí misma. Ejecuta el comando `mo`, lee lo que escr
 
 El menú es un `MenuBarExtra` con estilo de ventana, el control que ofrece macOS para este tipo de apps. macOS cierra esa ventana en cuanto otra recibe el foco. Eso es correcto para un menú, pero no para una limpieza que espera una contraseña.
 
-Por este motivo las vistas previas y los comandos se abren en una segunda ventana con forma de burbuja, cuya flecha señala el icono. La burbuja de una vista previa terminada se cierra con un clic fuera. Mientras la vista previa está en marcha permanece, porque macOS puede pedir un permiso en ese momento. La de una limpieza permanece hasta que el usuario sale. Si mientras tanto se abre el menú, la burbuja se aparta, el comando sigue y la misma opción del menú vuelve a mostrarla.
+Por este motivo las vistas previas y los comandos se abren en una segunda ventana con forma de burbuja, cuya flecha señala el icono. La burbuja de una vista previa terminada se cierra con un clic fuera. Mientras la vista previa está en marcha permanece, porque macOS puede pedir un permiso en ese momento. La de una limpieza permanece hasta que el usuario sale. Si mientras tanto se abre el menú, la burbuja se aparta, el comando sigue y la misma opción del menú vuelve a mostrarla. Si el comando termina mientras tanto, el menú indica cómo ha acabado y el resultado se conserva hasta que se ve.
 
 ## Seguridad
 

@@ -76,6 +76,22 @@ final class ReportTests: XCTestCase {
         XCTAssertEqual(report.categories.first?.bytes, 2_000_000)
     }
 
+    func testAListThatCannotBeReadLeavesTheChartAsItWas() {
+        for list in ["", "Browsers: 1.5MB"] {
+            var report = report("➤ Browsers", "  ○ Chrome · 2 items, 1.5MB dry")
+            report.applyDetails(list)
+            for grouping in ChartGrouping.allCases {
+                let total = Breakdown(report: report, grouping: grouping, minimumBytes: 0).totalBytes
+                XCTAssertEqual(total, 1_500_000, "\(grouping)")
+            }
+        }
+    }
+
+    func testFoundButNotMeasuredIsNotTheSameAsNothing() {
+        XCTAssertFalse(report("Potential space: 0B+ · 3 items").foundNothing)
+        XCTAssertTrue(report("Potential space: 0B · 0 items").foundNothing)
+    }
+
     func testAPlusSignMeansThatThereMayBeMore() {
         let report = report("Potential space: 12.34GB+ · 1,024 items")
         XCTAssertTrue(report.isPartial)
