@@ -186,6 +186,12 @@ shot 15-preview-failed
 do_ui open
 wait_for 5 "Failed"
 shot 16-menu-failed
+# Opening it again shows why it failed. A new one would end with code 4.
+printf '#!/bin/bash\nexit 4\n' | sudo tee "$mo" > /dev/null
+do_ui press "Cleanup preview"
+wait_for 5 "It ended with code 3"
+do_ui open
+sleep 1
 
 # Without Mole the menu explains how to install it.
 sudo rm "$mo"

@@ -25,9 +25,9 @@ final class AppModel: ObservableObject {
 
     // MARK: Previews
 
-    /// Opens the last result, or starts a preview when there is nothing useful to show.
+    /// Opens the last result, also when it failed, or starts a preview when there is nothing to show.
     func openPreview(_ task: MoleTask) {
-        if previews[task]?.phase != .running, previews[task]?.phase != .finished { startPreview(task) }
+        if previews[task] == nil || previews[task]?.phase == .cancelled { startPreview(task) }
         showsSession = false
         bubble.show(PreviewView(model: self, task: task), size: PreviewView.size) { [weak self] in
             self?.previews[task]?.phase != .running
