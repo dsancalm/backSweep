@@ -38,7 +38,7 @@ Mole is used from the terminal. backSweep is for people who want the same result
 
 ## Requirements
 
-* macOS 13 or later, on a Mac with Apple silicon (M1 or later). Intel is not supported. The automatic tests run on macOS 15.
+* macOS 13 or later, on a Mac with Apple silicon (M1 or later). Intel is not supported. The automatic tests run on macOS 15 and 26.
 * Mole, installed with [Homebrew](https://brew.sh). If backSweep does not find it, it offers this command to copy:
 
 ```sh

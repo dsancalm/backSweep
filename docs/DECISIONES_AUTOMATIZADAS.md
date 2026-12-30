@@ -11,6 +11,13 @@ La primera versión de backSweep se construyó sin consultar cada paso con el re
 * **Impacto:** hay código propio para colocar la burbuja bajo el icono.
 * **Alternativa:** usar solo `MenuBarExtra` y perder de vista el proceso con cada clic fuera.
 
+### Cuándo se cierra la burbuja
+
+* **Decisión:** la vista previa terminada se cierra con un clic fuera. Si está en marcha, o si es un comando real, permanece.
+* **Motivo:** macOS puede pedir un permiso mientras Mole trabaja, y ese aviso cerraba la burbuja.
+* **Impacto:** para apartar una vista previa en marcha hay que pulsar la X o abrir el menú.
+* **Alternativa:** cerrarla siempre, como hace un menú.
+
 ### Confirmación antes de limpiar y optimizar
 
 * **Decisión:** al elegir Limpiar u Optimizar se muestra una confirmación. El comando empieza al pulsar Limpiar ahora u Optimizar ahora.
@@ -71,12 +78,12 @@ La primera versión de backSweep se construyó sin consultar cada paso con el re
 * **Impacto:** la primera vez hay que permitir la app en Privacidad y seguridad. Tras actualizarla, macOS puede volver a pedir el Acceso total al disco.
 * **Alternativa:** una cuenta del Apple Developer Program.
 
-### Pruebas en macOS 15
+### Pruebas en macOS 15 y 26
 
-* **Decisión:** la CI usa solo macOS 15.
-* **Motivo:** al montar la CI, el trabajo de macOS 14 se canceló al empezar y el de macOS 26 no salió de la cola.
-* **Impacto:** la app se compila para macOS 13, pero no se ha probado en 13, 14 ni 26.
-* **Alternativa:** añadir esas versiones cuando haya máquinas disponibles.
+* **Decisión:** la CI prueba la app en macOS 15 y en macOS 26.
+* **Motivo:** son las versiones con máquinas de Apple silicon disponibles en GitHub. El trabajo de macOS 14 se canceló al empezar.
+* **Impacto:** la app se compila para macOS 13, pero no se ha probado en 13 ni en 14.
+* **Alternativa:** probarla a mano en esas versiones o exigir macOS 15.
 
 ### Prueba de la interfaz con un doble de Mole
 

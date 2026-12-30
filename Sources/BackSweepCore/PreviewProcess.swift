@@ -8,6 +8,8 @@ public final class PreviewProcess: @unchecked Sendable {
     }
 
     private let process = Process()
+    private let lock = NSLock()
+    private var cancelledGroup: pid_t?
 
     /// Takes a task and not a list of arguments, so nothing but a preview can run without a window.
     public init(executable: URL, task: MoleTask, environment: [String: String] = MoleEnvironment.preview()) {
@@ -26,7 +28,9 @@ public final class PreviewProcess: @unchecked Sendable {
 
         let (stream, continuation) = AsyncStream.makeStream(of: Event.self)
         let endOfOutput = DispatchSemaphore(value: 0)
-        process.terminationHandler = { process in
+        process.terminationHandler = { [weak self] process in
+            // A child launched while the signal was on its way can miss it. By now Mole launches no more.
+            self?.signalCancelledGroup(SIGTERM)
             // A helper that outlives Mole could keep the pipe open, so the wait has a limit.
             _ = endOfOutput.wait(timeout: .now() + 2)
             continuation.yield(.exited(process.terminationStatus))
@@ -52,14 +56,16 @@ public final class PreviewProcess: @unchecked Sendable {
     /// child shells, and a shell does not pass the signal on.
     public func cancel() {
         guard process.isRunning else { return }
-        signalGroup(SIGTERM)
-        DispatchQueue.global().asyncAfter(deadline: .now() + 3) { [self] in
-            if process.isRunning { signalGroup(SIGKILL) }
-        }
+        let pid = process.processIdentifier
+        guard getpgid(pid) == pid else { return process.terminate() }
+        lock.withLock { cancelledGroup = pid }
+        signalCancelledGroup(SIGTERM)
+        DispatchQueue.global().asyncAfter(deadline: .now() + 3) { [self] in signalCancelledGroup(SIGKILL) }
     }
 
-    private func signalGroup(_ signal: Int32) {
-        let pid = process.processIdentifier
-        kill(getpgid(pid) == pid ? -pid : pid, signal)
+    /// The group lasts until its last process ends, so this also works when Mole itself has already gone.
+    private func signalCancelledGroup(_ signal: Int32) {
+        guard let group = lock.withLock({ cancelledGroup }) else { return }
+        kill(-group, signal)
     }
 }

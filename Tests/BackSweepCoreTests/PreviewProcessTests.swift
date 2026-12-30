@@ -35,14 +35,26 @@ final class PreviewProcessTests: XCTestCase {
         XCTAssertEqual(lines.first, .line("closed"))
     }
 
+    /// Repeated because the signal can arrive in the middle of the launch of a child.
     func testCancelAlsoStopsTheProcessesThatMoleStarted() async throws {
         let marker = directory.appendingPathComponent("survived")
         let mole = try script("echo ready; (sleep 2; touch '\(marker.path)') ; echo never")
-        let preview = PreviewProcess(executable: mole, task: .clean)
-        let start = Date()
-        for await event in try preview.start() where event == .line("ready") { preview.cancel() }
-        XCTAssertLessThan(Date().timeIntervalSince(start), 1.9)
+        for _ in 1...30 {
+            let preview = PreviewProcess(executable: mole, task: .clean)
+            let start = Date()
+            for await event in try preview.start() where event == .line("ready") { preview.cancel() }
+            XCTAssertLessThan(Date().timeIntervalSince(start), 1.9)
+        }
         try await Task.sleep(nanoseconds: 2_500_000_000)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
+    }
+
+    func testCancelStopsAChildThatIgnoresTheFirstSignalAfterMoleHasEnded() async throws {
+        let marker = directory.appendingPathComponent("survived")
+        let mole = try script("(trap '' TERM; echo ready; sleep 4; touch '\(marker.path)') ; echo never")
+        let preview = PreviewProcess(executable: mole, task: .clean)
+        for await event in try preview.start() where event == .line("ready") { preview.cancel() }
+        try await Task.sleep(nanoseconds: 3_000_000_000)
         XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
     }
 
