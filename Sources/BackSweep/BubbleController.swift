@@ -128,7 +128,7 @@ private final class BubblePanel: NSPanel {
         if event.type == .leftMouseDown {
             let shownFor = ProcessInfo.processInfo.systemUptime - shownAt
             ignoresClick = event.clickCount > 1 || shownFor < NSEvent.doubleClickInterval
-            let trace = "\(isKeyWindow) \(event.clickCount) \(event.timestamp - shownAt) \(shownFor) \(NSEvent.doubleClickInterval)\n"
+            let trace = "\(isKeyWindow) \(event.clickCount) \(event.timestamp - shownAt) \(shownFor)\n"
             let file = "/tmp/clicks.txt"
             let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
             try? (old + trace).write(toFile: file, atomically: true, encoding: .utf8)
