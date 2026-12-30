@@ -22,7 +22,8 @@ do_ui() { ui "$@" > /dev/null || failures=$((failures + 1)); }
 shot() { screencapture -x "$out/$1.png"; }
 
 dark() {
-    osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $1"
+    osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $1" ||
+        failures=$((failures + 1))
     sleep 2
 }
 
@@ -48,6 +49,18 @@ start() {
     open -n "$app" --args "$@"
     sleep 4
 }
+
+# macOS asks once whether the app can control other apps. Nobody can answer here, so the answer is written before.
+tcc="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
+for target in com.apple.systemevents com.apple.finder; do
+    sqlite3 "$tcc" "
+        CREATE TEMP TABLE answer AS SELECT * FROM access WHERE service = 'kTCCServiceAppleEvents' LIMIT 1;
+        UPDATE answer SET client = 'io.github.dsancalm.backSweep', client_type = 0, csreq = NULL, auth_value = 2,
+            indirect_object_identifier = '$target';
+        INSERT OR REPLACE INTO access SELECT * FROM answer;
+        SELECT client, indirect_object_identifier, auth_value FROM access WHERE client LIKE '%backSweep';"
+done
+killall tccd || true
 
 start -AppleLanguages '(en)'
 do_ui open

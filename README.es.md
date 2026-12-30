@@ -55,7 +55,7 @@ backSweep busca `mo` en `/opt/homebrew/bin`, donde lo deja Homebrew, y en `/usr/
 
 La escoba aparece entonces en la barra de menús. No hay icono en el Dock.
 
-Mole solo puede leer algunas carpetas, como la Papelera, si la app que lo ejecuta tiene Acceso total al disco. Para incluirlas, añada backSweep en Ajustes del Sistema, Privacidad y seguridad, Acceso total al disco.
+Mole solo puede leer algunas carpetas, como la Papelera, si la app que lo ejecuta tiene Acceso total al disco. Mientras Mole trabaja, macOS también puede preguntar si backSweep puede controlar el Finder o System Events, porque Mole los consulta. Para incluir las carpetas protegidas, añada backSweep en Ajustes del Sistema, Privacidad y seguridad, Acceso total al disco.
 
 ## Uso
 

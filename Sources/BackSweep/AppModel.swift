@@ -27,7 +27,9 @@ final class AppModel: ObservableObject {
     /// Opens the last result, or starts a preview when there is nothing useful to show.
     func openPreview(_ task: MoleTask) {
         if previews[task]?.phase != .running, previews[task]?.phase != .finished { startPreview(task) }
-        bubble.show(PreviewView(model: self, task: task), size: PreviewView.size, closesOnClickOutside: true)
+        bubble.show(PreviewView(model: self, task: task), size: PreviewView.size) { [weak self] in
+            self?.previews[task]?.phase != .running
+        }
     }
 
     func startPreview(_ task: MoleTask) {
@@ -81,8 +83,7 @@ final class AppModel: ObservableObject {
             self.session = session
         }
         guard let session else { return }
-        bubble.show(
-            LiveView(model: self, session: session), size: LiveView.size, closesOnClickOutside: false)
+        bubble.show(LiveView(model: self, session: session), size: LiveView.size) { false }
     }
 
     func closeBubble() {

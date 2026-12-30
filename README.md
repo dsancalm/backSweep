@@ -55,7 +55,7 @@ backSweep looks for `mo` in `/opt/homebrew/bin`, where Homebrew leaves it, and i
 
 The broom then appears in the menu bar. There is no icon in the Dock.
 
-Mole can only read some folders, such as the Trash, if the app that runs it has Full Disk Access. To include them, add backSweep in System Settings, Privacy & Security, Full Disk Access.
+Mole can only read some folders, such as the Trash, if the app that runs it has Full Disk Access. While Mole works, macOS may also ask whether backSweep can control Finder or System Events, because Mole consults them. To include the protected folders, add backSweep in System Settings, Privacy & Security, Full Disk Access.
 
 ## Usage
 

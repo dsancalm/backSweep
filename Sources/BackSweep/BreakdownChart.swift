@@ -36,7 +36,8 @@ struct BreakdownChart: View {
     }
 
     private var total: Text {
-        Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
+        if isRunning, report.totalBytes == 0 { return Text(verbatim: "…") }
+        return Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
     }
 
     private var controls: some View {

@@ -3,23 +3,30 @@ import SwiftUI
 /// Shows a bubble that comes out of the menu bar icon. `MenuBarExtra` closes its own window as soon as it loses
 /// the focus, and a cleanup that waits for a password has to stay on screen.
 @MainActor
-final class BubbleController: NSObject, NSWindowDelegate {
+final class BubbleController: NSObject {
     /// Space around the bubble for the shadow.
     static let margin: CGFloat = 28
 
     var onClose: () -> Void = {}
 
     private var panel: BubblePanel?
-    private var closesOnClickOutside = false
+    private var closesOnClickOutside: () -> Bool = { false }
 
     override init() {
         super.init()
+        // A click and not the loss of focus, because the questions of macOS about permissions take the focus too.
+        NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.closesOnClickOutside() else { return }
+                self.close()
+            }
+        }
         NotificationCenter.default.addObserver(
             self, selector: #selector(windowDidBecomeKey), name: NSWindow.didBecomeKeyNotification, object: nil)
     }
 
-    func show(_ content: some View, size: CGSize, closesOnClickOutside: Bool) {
-        panel?.delegate = nil
+    func show(_ content: some View, size: CGSize, closesOnClickOutside: @escaping () -> Bool) {
+        Self.closeMenu()
         panel?.orderOut(nil)
 
         let anchor = Self.anchor()
@@ -34,7 +41,6 @@ final class BubbleController: NSObject, NSWindowDelegate {
             rootView: BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin) {
                 content.frame(width: size.width, height: size.height)
             })
-        panel.delegate = self
         panel.onEscape = { [weak self] in self?.close() }
         self.panel = panel
         self.closesOnClickOutside = closesOnClickOutside
@@ -45,20 +51,28 @@ final class BubbleController: NSObject, NSWindowDelegate {
     func close() {
         guard let panel else { return }
         self.panel = nil
-        panel.delegate = nil
         panel.orderOut(nil)
         onClose()
     }
 
-    func windowDidResignKey(_ notification: Notification) {
-        if closesOnClickOutside { close() }
-    }
-
     /// The menu and the bubble take the same place, so opening the menu puts the bubble away.
     /// A running command goes on, and the menu offers to show it again.
-    func windowDidBecomeKey(_ notification: Notification) {
+    @objc private func windowDidBecomeKey(_ notification: Notification) {
         guard let window = notification.object as? NSWindow, Self.isMenu(window) else { return }
         close()
+    }
+
+    /// `MenuBarExtra` has no call to close its menu, so this presses the icon as the user would.
+    private static func closeMenu() {
+        guard NSApp.windows.contains(where: { isMenu($0) && $0.isVisible }) else { return }
+        for window in NSApp.windows where window.className.contains("NSStatusBarWindow") {
+            button(in: window.contentView)?.performClick(nil)
+        }
+    }
+
+    private static func button(in view: NSView?) -> NSStatusBarButton? {
+        if let button = view as? NSStatusBarButton { return button }
+        return view?.subviews.lazy.compactMap { button(in: $0) }.first
     }
 
     private static func isMenu(_ window: NSWindow) -> Bool {
