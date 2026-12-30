@@ -14,8 +14,12 @@ concurrency:
 
 jobs:
   build:
-    name: Tests, lint and build
-    runs-on: macos-15
+    name: Tests, lint and build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,5 +46,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.os }}
           path: build/screenshots

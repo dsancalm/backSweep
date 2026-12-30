@@ -14,7 +14,8 @@ struct HomeView: View {
                 VStack(spacing: 2) {
                     ForEach(MoleTask.allCases, id: \.self) { task in
                         MenuRow(title: task.previewTitle, action: { model.openPreview(task) }) {
-                            Image(systemName: "eye").font(.system(size: 13, weight: .medium))
+                            Image(systemName: task == .clean ? "chart.pie" : "checklist").font(
+                                .system(size: 13, weight: .medium))
                         } trailing: {
                             PreviewStatus(run: model.previews[task])
                         }

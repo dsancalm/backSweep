@@ -11,9 +11,19 @@ app="$PWD/build/backSweep.app"
 mo="$(command -v mo)"
 mkdir -p "$out"
 
+# A failed step is noted and the test goes on, so one run shows everything that is wrong.
+failures=0
+
 ui() { osascript scripts/ui.applescript "$@"; }
 
+do_ui() { ui "$@" > /dev/null || failures=$((failures + 1)); }
+
 shot() { screencapture -x "$out/$1.png"; }
+
+dark() {
+    osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $1"
+    sleep 2
+}
 
 # wait_for <seconds> <text>: waits until the text is on screen.
 wait_for() {
@@ -22,8 +32,9 @@ wait_for() {
         if ((SECONDS > limit)); then
             echo "Not found on screen: $2" >&2
             ui dump >&2 || true
-            shot failure
-            exit 1
+            failures=$((failures + 1))
+            shot "failure-$failures"
+            return
         fi
         sleep 1
     done
@@ -37,26 +48,34 @@ start() {
     sleep 4
 }
 
+swift - <<'SWIFT' || true
+import CoreGraphics
+let o = [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary
+for m in CGDisplayCopyAllDisplayModes(CGMainDisplayID(), o) as! [CGDisplayMode] { print("mode", m.width, m.height, m.pixelWidth, m.pixelHeight) }
+SWIFT
 start -AppleLanguages '(en)'
-ui open
+do_ui open
 wait_for 10 "Cleanup preview"
 shot 1-menu
 
-ui press "Cleanup preview"
+do_ui press "Cleanup preview"
 sleep 2
 shot 2-preview-running
 wait_for 120 "Nothing was changed"
 sleep 1
 shot 3-preview-finished
+dark true
+shot 3-preview-finished-dark
+dark false
 
-ui press "Full output"
+do_ui press "Full output"
 sleep 1
 shot 4-preview-output
 
-ui open
+do_ui open
 sleep 1
 shot 5-menu-with-result
-ui press "Optimization preview"
+do_ui press "Optimization preview"
 wait_for 120 "Nothing was changed"
 sleep 1
 shot 6-optimize-finished
@@ -66,27 +85,44 @@ sudo mv "$mo" "$mo.real"
 sudo cp scripts/fake-mo.sh "$mo"
 trap 'sudo mv -f "$mo.real" "$mo"' EXIT
 
-ui open
+do_ui open
 sleep 1
-ui press "Clean"
+do_ui press "Clean"
 wait_for 10 "Nothing has started yet"
 sleep 1
 shot 7-clean-confirmation
-ui press "Clean now"
+do_ui press "Clean now"
 wait_for 10 "Continue with password"
 shot 8-clean-question
-ui press "Continue with password"
+do_ui press "Continue with password"
 wait_for 10 "What you type now is hidden"
-ui type "test-password"
+do_ui type "test-password"
 wait_for 10 "Admin access granted"
 shot 9-clean-running
 # The menu puts the bubble away, but the command goes on and can be shown again.
-ui open
+do_ui open
 sleep 1
 shot 10-menu-while-cleaning
-ui press "Clean"
+do_ui press "Clean"
 wait_for 30 "Cleanup complete"
 wait_for 5 "Finished"
 sleep 1
 shot 11-clean-finished
-ui press "Exit"
+do_ui press "Exit"
+
+start -AppleLanguages '(es)'
+do_ui open
+wait_for 10 "Vista previa de limpieza"
+do_ui press "Vista previa de limpieza"
+wait_for 120 "No se ha cambiado nada"
+sleep 1
+shot 12-spanish
+dark true
+shot 13-spanish-dark
+do_ui open
+sleep 1
+shot 14-spanish-menu-dark
+dark false
+
+echo "$failures failed steps"
+((failures == 0))

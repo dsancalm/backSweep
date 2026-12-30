@@ -27,8 +27,10 @@ on run arguments
 		end repeat
 		return false
 	else if operation is "press" then
+		-- "Clean" must not press "Cleanup preview", and a row can end with its status.
 		repeat with entry in found
-			if (|role| of entry) is "AXButton" and (|text| of entry) starts with wanted then
+			set label to |text| of entry
+			if (|role| of entry) is "AXButton" and (label is wanted or label starts with (wanted & ",")) then
 				tell application "System Events" to click (|element| of entry)
 				return "ok"
 			end if
