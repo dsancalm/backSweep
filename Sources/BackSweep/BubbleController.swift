@@ -15,9 +15,12 @@ final class BubbleController: NSObject {
     override init() {
         super.init()
         // A click and not the loss of focus, because the questions of macOS about permissions take the focus too.
-        NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+        NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+            let isRepeated = event.clickCount > 1
+            trace("outside \(event.clickCount) \(event.timestamp)")
             MainActor.assumeIsolated {
-                guard let self, self.closesOnClickOutside() else { return }
+                // The second click of a double click on the menu would close the bubble that the first one opened.
+                guard let self, !isRepeated, self.closesOnClickOutside() else { return }
                 self.close()
             }
         }
@@ -28,7 +31,7 @@ final class BubbleController: NSObject {
     /// `size` is the largest the bubble can be. Below that its height follows the content.
     func show(_ content: some View, size: CGSize, closesOnClickOutside: @escaping () -> Bool) {
         Self.closeMenu()
-        panel?.orderOut(nil)
+        let previous = panel
 
         let anchor = Self.anchor()
         let width = size.width + Self.margin * 2
@@ -40,7 +43,7 @@ final class BubbleController: NSObject {
         let panel = BubblePanel(contentRect: frame)
         panel.contentView = BubbleHostingView(
             rootView: VStack(spacing: 0) {
-                BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin) {
+                BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin, isShown: previous != nil) {
                     content.frame(width: size.width)
                 }
                 Spacer(minLength: 0)
@@ -51,6 +54,7 @@ final class BubbleController: NSObject {
         self.closesOnClickOutside = closesOnClickOutside
         panel.setFrame(frame, display: true)
         panel.makeKeyAndOrderFront(nil)
+        previous?.orderOut(nil)
     }
 
     func close() {
@@ -128,10 +132,7 @@ private final class BubblePanel: NSPanel {
         if event.type == .leftMouseDown {
             let shownFor = ProcessInfo.processInfo.systemUptime - shownAt
             ignoresClick = event.clickCount > 1 || shownFor < NSEvent.doubleClickInterval
-            let trace = "\(isKeyWindow) \(event.clickCount) \(event.timestamp - shownAt) \(shownFor)\n"
-            let file = "/tmp/clicks.txt"
-            let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
-            try? (old + trace).write(toFile: file, atomically: true, encoding: .utf8)
+            trace("inside \(isKeyWindow) \(event.clickCount) \(event.timestamp) \(shownFor)")
         }
         let isClick = [.leftMouseDown, .leftMouseDragged, .leftMouseUp].contains(event.type)
         if !(isClick && ignoresClick) { super.sendEvent(event) }
@@ -150,10 +151,11 @@ private final class BubbleHostingView<Content: View>: NSHostingView<Content> {
 private struct BubbleChrome<Content: View>: View {
     let width: CGFloat
     let arrowX: CGFloat
+    /// From the start when it takes the place of another bubble. While it is transparent, clicks go through it.
+    @State var isShown: Bool
     @ViewBuilder let content: Content
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isShown = false
 
     var body: some View {
         let shape = BubbleShape(arrowX: arrowX)
@@ -207,4 +209,11 @@ struct BubbleShape: Shape {
         path.closeSubpath()
         return path
     }
+}
+
+/// TEMP
+func trace(_ line: String) {
+    let file = "/tmp/clicks.txt"
+    let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
+    try? (old + line + "\n").write(toFile: file, atomically: true, encoding: .utf8)
 }

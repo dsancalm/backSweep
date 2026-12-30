@@ -137,11 +137,11 @@ sleep 1
 do_ui press "Cleanup preview"
 wait_for 120 "Nothing was changed"
 sleep 1
-do_ui doubleclick "Clean…"
+ui doubleclick "Clean…" # TEMP
 wait_for 5 "Nothing has started yet"
 sleep 1
 wait_for 1 "Nothing has started yet"
-do_ui doubleclick "Clean now"
+ui doubleclick "Clean now" # TEMP
 wait_for 10 "Continue with password"
 sleep 1
 wait_for 1 "Continue with password"
