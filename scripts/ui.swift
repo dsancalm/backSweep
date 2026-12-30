@@ -81,7 +81,6 @@ case "doubleclick":
             let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: .left)
             event?.setIntegerValueField(.mouseEventClickState, value: Int64(click))
             event?.post(tap: .cghidEventTap)
-            print("click \(click) at \(ProcessInfo.processInfo.systemUptime)")
             usleep(80_000)
         }
     }

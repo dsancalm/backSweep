@@ -17,7 +17,6 @@ final class BubbleController: NSObject {
         // A click and not the loss of focus, because the questions of macOS about permissions take the focus too.
         NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
             let isRepeated = event.clickCount > 1
-            trace("outside \(event.clickCount) \(event.timestamp)")
             MainActor.assumeIsolated {
                 // The second click of a double click on the menu would close the bubble that the first one opened.
                 guard let self, !isRepeated, self.closesOnClickOutside() else { return }
@@ -130,9 +129,7 @@ private final class BubblePanel: NSPanel {
     /// what is now under the pointer, such as the confirmation of a cleanup.
     override func sendEvent(_ event: NSEvent) {
         if event.type == .leftMouseDown {
-            let shownFor = ProcessInfo.processInfo.systemUptime - shownAt
-            ignoresClick = event.clickCount > 1 || shownFor < NSEvent.doubleClickInterval
-            trace("inside \(isKeyWindow) \(event.clickCount) \(event.timestamp) \(shownFor)")
+            ignoresClick = event.clickCount > 1 || event.timestamp - shownAt < NSEvent.doubleClickInterval
         }
         let isClick = [.leftMouseDown, .leftMouseDragged, .leftMouseUp].contains(event.type)
         if !(isClick && ignoresClick) { super.sendEvent(event) }
@@ -209,11 +206,4 @@ struct BubbleShape: Shape {
         path.closeSubpath()
         return path
     }
-}
-
-/// TEMP
-func trace(_ line: String) {
-    let file = "/tmp/clicks.txt"
-    let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
-    try? (old + line + "\n").write(toFile: file, atomically: true, encoding: .utf8)
 }

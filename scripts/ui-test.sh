@@ -130,25 +130,23 @@ sleep 1
 shot 11-clean-finished
 do_ui press "Exit"
 
-for _ in 1 2 3 4 5; do # TEMP
 # A double click opens the confirmation and does not confirm, and another one starts Mole and does not answer it.
 do_ui open
 sleep 1
 do_ui press "Cleanup preview"
 wait_for 120 "Nothing was changed"
 sleep 1
-ui doubleclick "Clean…" # TEMP
+do_ui doubleclick "Clean…"
 wait_for 5 "Nothing has started yet"
 sleep 1
 wait_for 1 "Nothing has started yet"
-ui doubleclick "Clean now" # TEMP
+do_ui doubleclick "Clean now"
 wait_for 10 "Continue with password"
 sleep 1
 wait_for 1 "Continue with password"
 do_ui press "Stop"
 wait_for 5 "Stopped"
 do_ui press "Exit"
-done # TEMP
 
 # A command that ends while its bubble is away keeps the result until the user sees it.
 do_ui open
@@ -252,6 +250,5 @@ sleep 1
 shot 17-mole-missing
 [[ "$(pbpaste)" == "brew install mole" ]] || { echo "The command was not copied" >&2; failures=$((failures + 1)); }
 
-sed "s/^/click /" /tmp/clicks.txt >&2 || true
 echo "$failures failed steps"
 ((failures == 0))
