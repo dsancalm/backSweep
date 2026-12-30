@@ -1,0 +1,115 @@
+/* Menu */
+"Clean" = "Limpiar";
+"Optimize" = "Optimizar";
+"Cleanup preview" = "Vista previa de limpieza";
+"Optimization preview" = "Vista previa de optimización";
+"Running" = "En marcha";
+"Failed" = "Ha fallado";
+"1 change" = "1 cambio";
+"%lld changes" = "%lld cambios";
+"free on this Mac" = "libres en este Mac";
+"ready to clean" = "se pueden limpiar";
+"%@ free" = "%@ libres";
+"backSweep is not affiliated with Mole" = "backSweep no es una app oficial de Mole";
+"Quit" = "Salir";
+"backSweep, running" = "backSweep, en marcha";
+"backSweep, something failed" = "backSweep, algo ha fallado";
+
+/* Mole is missing */
+"Mole is not installed" = "Mole no está instalado";
+"backSweep uses the mo command that you install with Homebrew. Copy this line, paste it in Terminal and come back." = "backSweep usa el comando mo que se instala con Homebrew. Copia esta línea, pégala en Terminal y vuelve aquí.";
+"Copy" = "Copiar";
+"Copied" = "Copiado";
+"Check again" = "Comprobar de nuevo";
+
+/* Preview */
+"Close" = "Cerrar";
+"Starting…" = "Empezando…";
+"Looking at %@…" = "Revisando %@…";
+"Finished at %@. Nothing was changed." = "Terminada a las %@. No se ha cambiado nada.";
+"Cancelled at %@" = "Cancelada a las %@";
+"Failed at %@" = "Ha fallado a las %@";
+"Mole could not finish the preview" = "Mole no ha podido terminar la vista previa";
+"It ended with code %lld. The last lines it printed:" = "Ha terminado con el código %lld. Las últimas líneas que ha escrito:";
+"Full output" = "Salida completa";
+"Summary" = "Resumen";
+"Cancel" = "Cancelar";
+"Repeat" = "Repetir";
+"Clean…" = "Limpiar…";
+"Optimize…" = "Optimizar…";
+"Size unknown" = "Tamaño desconocido";
+"There can be more to clean than Mole measured. The details are in the full output." = "Puede haber más que limpiar de lo que ha medido Mole. Los detalles están en la salida completa.";
+"In use, so not in this preview: %@. A cleanup can delete their caches too." = "En uso, y por eso fuera de esta vista previa: %@. Una limpieza también puede borrar sus cachés.";
+"Nothing to clean" = "No hay nada que limpiar";
+"Mole did not find anything worth removing." = "Mole no ha encontrado nada que merezca la pena borrar.";
+"System caches are not in this total. They need your password, and a preview never asks for it." = "Este total no incluye las cachés del sistema. Necesitan tu contraseña y una vista previa nunca la pide.";
+"1 change to apply" = "1 cambio por aplicar";
+"%lld changes to apply" = "%lld cambios por aplicar";
+"Would change" = "Se cambiaría";
+"Already fine" = "Ya está bien";
+"Skipped" = "Omitido";
+"Not available on this Mac" = "No disponible en este Mac";
+"Need your attention" = "Necesita tu atención";
+
+"What Mole checked" = "Lo que ha revisado Mole";
+
+/* Chart */
+"measuring…" = "midiendo…";
+"can be cleaned" = "se pueden limpiar";
+"Chart" = "Gráfico";
+"Ring" = "Anillo";
+"Bars" = "Barras";
+"Group by" = "Agrupar por";
+"Category" = "Categoría";
+"Folder" = "Carpeta";
+"Smallest size" = "Tamaño mínimo";
+"All sizes" = "Todo";
+"From %@" = "Desde %@";
+"Other" = "Otros";
+
+/* Sections of mo clean */
+"System" = "Sistema";
+"User essentials" = "Archivos de usuario";
+"App caches" = "Cachés de apps";
+"Browsers" = "Navegadores";
+"Cloud & Office" = "Nube y ofimática";
+"Developer tools" = "Herramientas de desarrollo";
+"Apps & utilities" = "Apps y utilidades";
+"Virtualization" = "Virtualización";
+"Application Support" = "Soporte de aplicaciones";
+"App leftovers" = "Restos de apps";
+"Apple Silicon updates" = "Actualizaciones de Apple Silicon";
+"Device backups & firmware" = "Copias y firmware de dispositivos";
+"Large files" = "Archivos grandes";
+"Project artifacts" = "Restos de proyectos";
+
+/* Clean and optimize */
+"Nothing has started yet" = "Todavía no ha empezado nada";
+"Running. You can stop it at any time." = "En marcha. Puedes detenerlo cuando quieras.";
+"Finished" = "Terminado";
+"Stopping…" = "Deteniendo…";
+"Stopped" = "Detenido";
+"Ended with code %lld" = "Ha terminado con el código %lld";
+"Could not start" = "No se ha podido iniciar";
+"Clean about %@?" = "¿Limpiar unos %@?";
+"Clean this Mac?" = "¿Limpiar este Mac?";
+"Optimize this Mac?" = "¿Optimizar este Mac?";
+"Mole will empty the Trash and delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone." = "Mole vaciará la Papelera y borrará cachés, registros y restos de apps que ya quitaste. No vuelve a preguntar y no se puede deshacer.";
+"Mole will refresh system caches and services and repair common problems. It changes your system." = "Mole renovará cachés y servicios del sistema y reparará problemas habituales. Hace cambios en el sistema.";
+"If it needs your password, you will type it in this window. backSweep passes it to macOS and never keeps it." = "Si necesita tu contraseña, la escribirás en esta ventana. backSweep se la pasa a macOS y nunca la guarda.";
+"Mole could not start" = "Mole no se ha podido iniciar";
+"See the preview first" = "Ver antes la vista previa";
+"Clean now" = "Limpiar ahora";
+"Optimize now" = "Optimizar ahora";
+"Skip system caches" = "Omitir cachés del sistema";
+"Continue with password" = "Seguir con contraseña";
+"Stop" = "Detener";
+"Exit" = "Salir";
+"What you type now is hidden. Press Return to send it." = "Lo que escribas ahora no se ve. Pulsa Intro para enviarlo.";
+"Terminal input" = "Entrada del terminal";
+
+/* Quit while Mole is running */
+"Mole is still running" = "Mole sigue en marcha";
+"If you quit now, the current operation stops halfway." = "Si sales ahora, la operación se queda a medias.";
+"Keep running" = "Seguir";
+"Quit anyway" = "Salir igualmente";

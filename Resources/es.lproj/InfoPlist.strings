@@ -1,0 +1,4 @@
+"NSAppleEventsUsageDescription" = "Mole consulta el Finder y System Events mientras limpia u optimiza.";
+"NSDesktopFolderUsageDescription" = "Mole busca archivos que puede limpiar.";
+"NSDocumentsFolderUsageDescription" = "Mole busca archivos que puede limpiar.";
+"NSDownloadsFolderUsageDescription" = "Mole busca archivos que puede limpiar.";

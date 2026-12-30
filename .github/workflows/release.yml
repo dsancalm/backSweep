@@ -1,0 +1,72 @@
+name: Release
+
+# Every merge that brings a feature or a fix ends in a pre-release. The version lives in the tag.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+# With this shell a failed command inside a pipe stops the job too.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: next
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last="$(git describe --tags --abbrev=0 --match 'v*' 2> /dev/null || true)"
+          for commit in $(git rev-list "${last:+$last..}HEAD"); do
+              gh api "repos/$GITHUB_REPOSITORY/commits/$commit/pulls" --jq '.[] | select(.merged_at) | .title'
+          done | sort -u > titles.txt
+          cat titles.txt
+          version="$(python3 scripts/next_version.py "$last" < titles.txt)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Build and publish
+    needs: version
+    if: needs.version.outputs.version != ''
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tests
+        run: swift test
+      - name: Build
+        run: |
+          scripts/build-app.sh "$VERSION"
+          cd build
+          ditto -c -k --keepParent backSweep.app "backSweep-$VERSION.zip"
+          shasum -a 256 "backSweep-$VERSION.zip" > "backSweep-$VERSION.zip.sha256"
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "build/backSweep-$VERSION.zip" "build/backSweep-$VERSION.zip.sha256" \
+              --prerelease --target "$GITHUB_SHA" --title "backSweep $VERSION" --generate-notes \
+              --notes "To install it, follow the steps in the [README](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/README.md#installation)."

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Tests, lint and build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tools
+        run: brew install mole shellcheck
+      - name: Lint
+        run: |
+          swift format lint --recursive --strict Sources Tests scripts Package.swift
+          python3 scripts/check-translations.py
+          plutil -lint Resources/Info.plist Resources/*.lproj/Localizable.strings
+          shellcheck scripts/*.sh
+          python3 -m doctest scripts/next_version.py
+      - name: No third-party packages
+        run: |
+          swift package show-dependencies --format json |
+              python3 -c 'import json, sys; sys.exit(bool(json.load(sys.stdin)["dependencies"]))'
+      - name: Tests
+        run: swift test
+      - name: Build
+        run: scripts/build-app.sh
+      - name: Interface test
+        run: scripts/ui-test.sh build/screenshots
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: build/screenshots

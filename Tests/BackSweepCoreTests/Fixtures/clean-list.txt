@@ -1,0 +1,269 @@
+# Mole Cleanup Preview - 2026-12-30 11:50:33
+#
+# How to protect files:
+# 1. Run mo clean --whitelist and press Enter to save your selections
+# 2. Append paths below to ~/.config/mole/whitelist, one per line
+# A saved file replaces optional defaults; built-in safety protections still apply.
+#
+# Example:
+#   /Users/*/Library/Caches/com.example.app
+#
+
+
+=== System ===
+/Library/Logs/DiagnosticReports/unxip_2026-12-15-040550_Ankas-Virtual-Machine.diag  # 8KB
+/Library/Logs/DiagnosticReports/cp_2026-12-15-035501_Ankas-Virtual-Machine.diag  # 4KB
+/Library/Logs/DiagnosticReports/update_dyld_sim_shared_cache_2026-12-15-041740_Ankas-Virtual-Machine.diag  # 16KB
+/Library/Logs/DiagnosticReports/ExcUserFault_lsd-2026-12-13-200217.ips  # 16KB
+/Library/Logs/DiagnosticReports/ruby_2026-12-15-050430_Ankas-Virtual-Machine.diag  # 8KB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-13-201351_Ankas-Virtual-Machine.shutdownStall  # 889KB
+/Library/Logs/DiagnosticReports/system_installd_2026-12-14-194820_Ankas-Virtual-Machine.diag  # 25KB
+/Library/Logs/DiagnosticReports/ExcUserFault_lsd-2026-12-13-200822.ips  # 16KB
+/Library/Logs/DiagnosticReports/java_2026-12-15-050654_Ankas-Virtual-Machine.diag  # 8KB
+/Library/Logs/DiagnosticReports/Kernel_2026-12-14-194949_Ankas-Virtual-Machine.gpuRestart  # 4KB
+/Library/Logs/DiagnosticReports/STExtractionService.privileged_2026-12-15-041423_Ankas-Virtual-Machine.diag  # 53KB
+/Library/Logs/DiagnosticReports/curl_2026-12-15-035619_Ankas-Virtual-Machine.diag  # 16KB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-15-035046_Ankas-Virtual-Machine.shutdownStall  # 1.4MB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-15-050200_Ankas-Virtual-Machine.shutdownStall  # 1.4MB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-15-051514_Ankas-Virtual-Machine.shutdownStall  # 1.4MB
+/Library/Logs/DiagnosticReports/bsdtar_2026-12-15-050233_Ankas-Virtual-Machine.diag  # 25KB
+/Library/Logs/DiagnosticReports/Kernel_2026-12-14-194949-1_Ankas-Virtual-Machine.gpuRestart  # 4KB
+/Library/Logs/DiagnosticReports/JetsamEvent-2026-12-13-201110.ips  # 279KB
+/Library/Logs/DiagnosticReports/STExtractionService.privileged_2026-12-15-042929_Ankas-Virtual-Machine.diag  # 12KB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-13-202708_Ankas-Virtual-Machine.shutdownStall  # 893KB
+/Library/Logs/DiagnosticReports/ExcUserFault_lsd-2026-12-13-202445.ips  # 20KB
+/Library/Logs/DiagnosticReports/shutdown_stall_2026-12-13-202307_Ankas-Virtual-Machine.shutdownStall  # 897KB
+/private/var/log/powermanagement/2026.12.14.asl  # 12KB
+/private/var/log/powermanagement/2026.12.15.asl  # 41KB
+/private/var/log/powermanagement/2026.12.13.asl  # 102KB
+/private/var/log/asl/2026.12.13.G80.asl  # 25KB
+/private/var/log/asl/2026.12.15.G80.asl  # 20KB
+/private/var/log/asl/2026.12.14.G80.asl  # 8KB
+/private/var/log/DiagnosticMessages/2026.12.14.asl  # 41KB
+/private/var/log/DiagnosticMessages/2026.12.15.asl  # 86KB
+/private/var/log/DiagnosticMessages/2026.12.13.asl  # 66KB
+/private/var/log/fsck_hfs.log  # 20KB
+/private/var/log/shutdown_monitor.log  # 4KB
+/private/var/db/diagnostics/Signpost/0000000000000006.tracev3  # 770KB
+/private/var/db/diagnostics/Signpost/0000000000000007.tracev3  # 221KB
+/private/var/db/diagnostics/Signpost/0000000000000005.tracev3  # 123KB
+/private/var/db/diagnostics/Signpost/0000000000000004.tracev3  # 8KB
+/private/var/db/diagnostics/Signpost/0000000000000008.tracev3  # 111KB
+/private/var/db/diagnostics/Signpost/0000000000000001.tracev3  # 1.2MB
+/private/var/db/diagnostics/Signpost/0000000000000009.tracev3  # 74KB
+/private/var/db/diagnostics/Signpost/0000000000000002.tracev3  # 90KB
+/private/var/db/diagnostics/Signpost/0000000000000003.tracev3  # 66KB
+/private/var/db/diagnostics/shutdown.log  # 8KB
+/private/var/db/diagnostics/logdata.statistics.0.jsonl  # 184KB
+/private/var/db/diagnostics/Special/0000000000000006.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000016.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/000000000000000f.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000017.tracev3  # 365KB
+/private/var/db/diagnostics/Special/0000000000000007.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000005.tracev3  # 225KB
+/private/var/db/diagnostics/Special/0000000000000015.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/000000000000000e.tracev3  # 1.8MB
+/private/var/db/diagnostics/Special/0000000000000014.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000004.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/000000000000000d.tracev3  # 590KB
+/private/var/db/diagnostics/Special/0000000000000018.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000008.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/000000000000000a.tracev3  # 266KB
+/private/var/db/diagnostics/Special/0000000000000001.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000011.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000010.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000009.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000019.tracev3  # 1.7MB
+/private/var/db/diagnostics/Special/000000000000000b.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000002.tracev3  # 2.1MB
+/private/var/db/diagnostics/Special/0000000000000012.tracev3  # 356KB
+/private/var/db/diagnostics/Special/000000000000000c.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000013.tracev3  # 2.0MB
+/private/var/db/diagnostics/Special/0000000000000003.tracev3  # 2.1MB
+/private/var/db/diagnostics/timesync/0000000000000002.timesync  # 4KB
+/private/var/db/diagnostics/HighVolume/0000000000000001.tracev3  # 4KB
+/private/var/db/diagnostics/HighVolume/0000000000000002.tracev3  # 475KB
+/private/var/db/diagnostics/HighVolume/0000000000000003.tracev3  # 16KB
+/private/var/db/diagnostics/Persist/0000000000000006.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000016.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/000000000000000f.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000017.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000007.tracev3  # 553KB
+/private/var/db/diagnostics/Persist/0000000000000005.tracev3  # 8.7MB
+/private/var/db/diagnostics/Persist/0000000000000015.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/000000000000000e.tracev3  # 5.6MB
+/private/var/db/diagnostics/Persist/000000000000001e.tracev3  # 2.6MB
+/private/var/db/diagnostics/Persist/0000000000000014.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000004.tracev3  # 8.5MB
+/private/var/db/diagnostics/Persist/000000000000001d.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/000000000000000d.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000018.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/0000000000000008.tracev3  # 225KB
+/private/var/db/diagnostics/Persist/000000000000000a.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/000000000000001a.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/0000000000000001.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000011.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/0000000000000010.tracev3  # 10.5MB
+/private/var/db/diagnostics/Persist/0000000000000009.tracev3  # 614KB
+/private/var/db/diagnostics/Persist/0000000000000019.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/000000000000000b.tracev3  # 4.4MB
+/private/var/db/diagnostics/Persist/000000000000001b.tracev3  # 1.3MB
+/private/var/db/diagnostics/Persist/0000000000000002.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000012.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/000000000000001c.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/000000000000000c.tracev3  # 7.4MB
+/private/var/db/diagnostics/Persist/0000000000000013.tracev3  # 10.4MB
+/private/var/db/diagnostics/Persist/0000000000000003.tracev3  # 10.4MB
+/private/var/db/diagnostics/logdata.statistics.0.txt  # 139KB
+/private/var/db/diagnostics/version.plist  # 4KB
+/private/var/db/DiagnosticPipeline/DRSTaskingDataModel.sqlite  # 41KB
+/private/var/db/DiagnosticPipeline/DRSTaskingDataModel.sqlite-shm  # 33KB
+/private/var/db/DiagnosticPipeline/DRSTaskingDataModel.sqlite-wal  # 12KB
+/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL  # 2.0MB
+/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL-shm  # 33KB
+/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL-wal  # 2.1MB
+
+=== User essentials ===
+/Users/runner/Library/Caches/Animoji  # 446KB
+/Users/runner/Library/Caches/GeoServices  # 38.7MB
+/Users/runner/Library/Caches/PassKit  # 2.6MB
+/Users/runner/Library/Caches/XcodeInstall  # 0B
+/Users/runner/Library/Caches/Yarn  # 0B
+/Users/runner/Library/Caches/askpermissiond  # 381KB
+/Users/runner/Library/Caches/bazel  # 186.0MB
+/Users/runner/Library/Caches/bazelisk  # 60.4MB
+/Users/runner/Library/Caches/carthage  # 111KB
+/Users/runner/Library/Caches/org.swift.swiftpm  # 45KB
+/Users/runner/Library/Caches/pip  # 2.2MB
+/Users/runner/Library/Caches/softwareupdate  # 197KB
+/Users/runner/Library/Logs/Assistant  # 0B
+/Users/runner/Library/Logs/Baseband  # 0B
+/Users/runner/Library/Logs/CoreSimulator  # 70KB
+/Users/runner/Library/Logs/DiagnosticReports/Retired  # 0B
+/Users/runner/Library/Logs/Homebrew  # 8KB
+/Users/runner/Library/Logs/PhotosSearch.aapbz  # 4KB
+/Users/runner/Library/Logs/SiriTTSService  # 0B
+/Users/runner/Library/Logs/fsck_hfs.log  # 4KB
+/Users/runner/Library/Logs/hca.log  # 20KB
+
+=== App caches ===
+/Users/runner/Library/Suggestions/Harvesting  # 4KB
+/Users/runner/Library/Suggestions/Metrics  # 0B
+/Users/runner/Library/Suggestions/email-to-name.kvcache  # 0B
+/Users/runner/Library/Suggestions/journals  # 0B
+/Users/runner/Library/Suggestions/mifeaturestore.db  # 53KB
+/Users/runner/Library/Suggestions/phone-to-name.kvcache  # 0B
+/Users/runner/Library/Suggestions/privacyAwareLogging.ser  # 4KB
+/Users/runner/Library/Suggestions/significant-pseudo-contacts.bf.bf2-head  # 0B
+/Users/runner/Library/Suggestions/significant-pseudo-contacts.bf.bf2-tail  # 0B
+/Users/runner/Library/Suggestions/suggestions-device-day-group  # 4KB
+/Users/runner/Library/Containers/com.apple.mediaanalysisd/Data/tmp/Pissarro  # 0B
+/Users/runner/Library/Containers/com.apple.mediaanalysisd/Data/tmp/TemporaryItems  # 0B
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/331327E9-CDE7-4941-B505-8C5C62DBD97D  # 0B
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/5DF39009-DB0E-4065-BFC0-E68650AB7A64  # 336KB
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/767D94B2-39E9-4515-AB6C-722A5D73CBBD  # 0B
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/AB917ED0-F106-4A57-9D9D-115D72DAF5EE  # 336KB
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/CE83A632-4D20-4C1E-BDCC-5E389B267C4A  # 336KB
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/D2781132-E185-4E83-BA35-8A06357F5D6F  # 0B
+/Users/runner/Library/Containers/com.apple.geod/Data/tmp/TemporaryItems  # 0B
+/Users/runner/Library/Caches/com.apple.helpd/CSHelpIndex.plist  # 25KB
+/Users/runner/Library/Caches/com.apple.helpd/Cache.db  # 721KB
+/Users/runner/Library/Caches/com.apple.helpd/Cache.db-shm  # 33KB
+/Users/runner/Library/Caches/com.apple.helpd/Cache.db-wal  # 3.1MB
+/Users/runner/Library/Caches/com.apple.helpd/Generated  # 20.6MB
+/Users/runner/Library/Caches/com.apple.helpd/HSTS.plist  # 4KB
+/Users/runner/Library/Caches/com.apple.helpd/HelpCache.plist  # 33KB
+/Users/runner/Library/Caches/com.apple.helpd/NSFileProtectionCompleteUntilFirstUserAuthentication  # 856KB
+/Users/runner/Library/Caches/com.apple.helpd/fsCachedData  # 14.7MB
+/Users/runner/Library/Caches/com.apple.helpd/heartbeat.plist  # 4KB
+/Users/runner/Library/Caches/com.apple.helpd/indexOpenRecord.plist  # 4KB
+/Users/runner/Library/Caches/GeoServices/ActiveTileGroup.pbd  # 295KB, counted under /Users/runner/Library/Caches/GeoServices
+/Users/runner/Library/Caches/GeoServices/DirectReadConfigStore.plist  # 4KB, counted under /Users/runner/Library/Caches/GeoServices
+/Users/runner/Library/Caches/GeoServices/ResourceManifest.pbd  # 336KB, counted under /Users/runner/Library/Caches/GeoServices
+/Users/runner/Library/Caches/GeoServices/Resources  # 38.0MB, counted under /Users/runner/Library/Caches/GeoServices
+/Users/runner/Library/Caches/GeoServices/SearchAttribution.pbd  # 70KB, counted under /Users/runner/Library/Caches/GeoServices
+/Users/runner/Library/Containers/com.apple.AvatarUI.AvatarPickerMemojiPicker/Data/Library/Caches/com.apple.AvatarKit  # 40.4MB
+/Users/runner/Library/Caches/com.apple.AppleMediaServices/DynamicUI  # 406KB
+/Users/runner/Library/Caches/com.apple.AppleMediaServices/Engagement  # 2.4MB
+/Users/runner/Library/Caches/com.apple.AppleMediaServices/Metrics  # 246KB
+/Users/runner/Library/Caches/com.apple.AppleMediaServices/Storage  # 45KB
+/Users/runner/Library/Caches/com.apple.AppleMediaServices/sap-setup-cert.txt  # 4KB
+/Users/runner/Library/Caches/com.apple.parsecd/Cohorts  # 82KB
+/Users/runner/Library/Caches/com.apple.parsecd/CustomFeedback  # 0B
+/Users/runner/Library/Caches/com.apple.parsecd/autofill_tld_whitelist_url  # 4.3MB
+/Users/runner/Library/Caches/com.apple.parsecd/bag.plist  # 0B
+/Users/runner/Library/Caches/com.apple.parsecd/correction_dict_url  # 3.9MB
+/Users/runner/Library/Caches/com.apple.parsecd/crowdsourcing_blacklist_url  # 4KB
+/Users/runner/Library/Caches/com.apple.parsecd/crowdsourcing_whitelist_url  # 61KB
+/Users/runner/Library/Caches/com.apple.parsecd/dictionary_resources_url  # 4KB
+/Users/runner/Library/Caches/com.apple.parsecd/installed_app_whitelist_url  # 172KB
+/Users/runner/Library/Caches/com.apple.parsecd/silhouette_config  # 4KB
+/Users/runner/Library/Caches/com.apple.parsecd/silhouette_topic_mapping  # 1.0MB
+/Users/runner/Library/Caches/com.apple.parsecd/silhouette_whitelisted_topics  # 57KB
+/Users/runner/Library/Caches/com.apple.parsecd/spotlight_model_resources  # 4.0MB
+/Users/runner/Library/Caches/com.apple.parsecd/spotlight_phrase_dictionary.map  # 3.4MB
+/Users/runner/Library/Caches/com.apple.parsecd/spotlight_stopword.map  # 152KB
+
+=== Browsers ===
+/Users/runner/Library/Caches/com.apple.Safari/WebKitCache  # 0B
+
+=== Developer tools ===
+/Users/runner/.npm/_logs/2026-12-15T05_12_59_206Z-debug-0.log  # 4KB
+/Users/runner/.npm/_logs/2026-12-30T11_49_58_221Z-debug-0.log  # 4KB
+/Users/runner/Library/Caches/Yarn/v6  # 0B, counted under /Users/runner/Library/Caches/Yarn
+/Users/runner/.azure/logs/telemetry.log  # 8KB
+/Users/runner/.android/cache/sdkbin-1_029f9a26-sys-img2-4_xml  # 250KB
+/Users/runner/.android/cache/sdkbin-1_02d73479-sys-img2-4_xml  # 139KB
+/Users/runner/.android/cache/sdkbin-1_2193743a-addon2-3_xml  # 111KB
+/Users/runner/.android/cache/sdkbin-1_3bb7c63e-sys-img2-4_xml  # 156KB
+/Users/runner/.android/cache/sdkbin-1_485070ac-sys-img2-4_xml  # 156KB
+/Users/runner/.android/cache/sdkbin-1_53ed092d-addon2-3_xml  # 74KB
+/Users/runner/.android/cache/sdkbin-1_678e6ea3-sys-img2-4_xml  # 147KB
+/Users/runner/.android/cache/sdkbin-1_6dd634b6-sys-img2-4_xml  # 164KB
+/Users/runner/.android/cache/sdkbin-1_706db414-sys-img2-4_xml  # 250KB
+/Users/runner/.android/cache/sdkbin-1_72847604-sys-img2-4_xml  # 193KB
+/Users/runner/.android/cache/sdkbin-1_7577a689-sys-img2-4_xml  # 156KB
+/Users/runner/.android/cache/sdkbin-1_8f4284d5-sys-img2-4_xml  # 152KB
+/Users/runner/.android/cache/sdkbin-1_a37be9bd-sys-img2-4_xml  # 152KB
+/Users/runner/.android/cache/sdkbin-1_b743781d-repository2-2_xml  # 426KB
+/Users/runner/.android/cache/sdkbin-1_b7518f9e-repository2-3_xml  # 442KB
+/Users/runner/.android/cache/sdkbin-1_bdaee495-sys-img2-4_xml  # 143KB
+/Users/runner/.android/cache/sdkbin-1_c45a1453-sys-img2-4_xml  # 152KB
+/Users/runner/.android/cache/sdkbin-1_d1e71dd8-sys-img2-4_xml  # 135KB
+/Users/runner/.android/cache/sdkbin-1_d2c7e9a3-addons_list-6_xml  # 4KB
+/Users/runner/.android/cache/sdkbin-1_da4252ec-sys-img2-4_xml  # 156KB
+/Users/runner/.android/cache/sdkbin-1_df1ec398-sys-img2-4_xml  # 143KB
+/Users/runner/.android/cache/sdkinf-1_029f9a26-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_02d73479-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_2193743a-addon2-3_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_3bb7c63e-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_485070ac-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_53ed092d-addon2-3_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_678e6ea3-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_6dd634b6-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_706db414-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_72847604-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_7577a689-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_8f4284d5-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_a37be9bd-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_b743781d-repository2-2_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_b7518f9e-repository2-3_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_bdaee495-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_c45a1453-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_d1e71dd8-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_d2c7e9a3-addons_list-6_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_da4252ec-sys-img2-4_xml  # 4KB
+/Users/runner/.android/cache/sdkinf-1_df1ec398-sys-img2-4_xml  # 4KB
+/Users/runner/Library/Caches/org.swift.swiftpm/manifests  # 45KB, counted under /Users/runner/Library/Caches/org.swift.swiftpm
+/Users/runner/.gradle/notifications/9.9.4  # 0B
+/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/clang/ModuleCache  # 109.4MB
+/Users/runner/Library/Logs/CoreSimulator/CoreSimulator.log  # 70KB, counted under /Users/runner/Library/Logs/CoreSimulator
+/Users/runner/Library/Caches/Homebrew/downloads/0384fd235512f300e63eb46b1bb587d51421026ed86e2334261850e6860dd259--mole--1.77.0.arm64_sequoia.bottle.tar.gz  # 5.3MB
+/Users/runner/Library/Caches/Homebrew/downloads/89c09b4e67114b882878e0d724508c5411614c5d3837e23e495202153a4293bb--mole-1.77.0.bottle_manifest.json  # 16KB
+
+# ============================================
+# Summary
+# ============================================
+# Potential cleanup: 817.9MB
+# Items: 233
+# Categories: 5
