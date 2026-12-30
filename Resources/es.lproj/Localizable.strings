@@ -85,7 +85,7 @@
 "Clean about %@?" = "¿Limpiar unos %@?";
 "Clean this Mac?" = "¿Limpiar este Mac?";
 "Optimize this Mac?" = "¿Optimizar este Mac?";
-"Mole will delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone." = "Mole borrará cachés, registros y restos de apps que ya quitaste. No vuelve a preguntar y no se puede deshacer.";
+"Mole will empty the Trash and delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone." = "Mole vaciará la Papelera y borrará cachés, registros y restos de apps que ya quitaste. No vuelve a preguntar y no se puede deshacer.";
 "Mole will refresh system caches and services and repair common problems. It changes your system." = "Mole renovará cachés y servicios del sistema y reparará problemas habituales. Hace cambios en el sistema.";
 "If it needs your password, type it here. backSweep passes it to macOS and never keeps it." = "Si necesita tu contraseña, escríbela aquí. backSweep se la pasa a macOS y nunca la guarda.";
 "Mole could not start" = "Mole no se ha podido iniciar";

@@ -25,6 +25,11 @@ jobs:
           python3 scripts/check-translations.py
           plutil -lint Resources/Info.plist Resources/*.lproj/Localizable.strings
           shellcheck scripts/*.sh
+          python3 -m doctest scripts/next_version.py
+      - name: No third-party packages
+        run: |
+          swift package show-dependencies --format json |
+              python3 -c 'import json, sys; sys.exit(bool(json.load(sys.stdin)["dependencies"]))'
       - name: Tests
         run: swift test
       - name: Build

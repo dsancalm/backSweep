@@ -45,7 +45,7 @@ struct LiveView: View {
             headline.font(.system(size: 22, weight: .semibold))
             (session.task == .clean
                 ? Text(
-                    "Mole will delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone."
+                    "Mole will empty the Trash and delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone."
                 )
                 : Text(
                     "Mole will refresh system caches and services and repair common problems. It changes your system."))
