@@ -41,7 +41,9 @@ on elements()
 	set found to {}
 	tell application "System Events" to tell process "backSweep"
 		repeat with w in windows
-			repeat with e in (entire contents of w)
+			set everything to entire contents of w
+			repeat with i from 1 to count of everything
+				set e to item i of everything
 				set t to ""
 				try
 					repeat with v in {name of e, description of e, value of e}
@@ -49,7 +51,7 @@ on elements()
 					end repeat
 				end try
 				if t is not "" then set t to text 2 thru -1 of t
-				set end of found to {|element|:contents of e, |role|:role of e, |text|:t}
+				set end of found to {|element|:e, |role|:role of e, |text|:t}
 			end repeat
 		end repeat
 	end tell
