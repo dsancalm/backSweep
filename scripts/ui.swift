@@ -1,0 +1,86 @@
+// Small remote control for the interface test. It reads the app through the accessibility API, as VoiceOver does,
+// so a control without a name is also a failure here.
+// Usage: ui open | press <name> | has <text> | type <text> | dump
+import AppKit
+
+func attribute(_ element: AXUIElement, _ name: String) -> Any? {
+    var value: CFTypeRef?
+    return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
+}
+
+func children(_ element: AXUIElement, _ name: String = kAXChildrenAttribute) -> [AXUIElement] {
+    attribute(element, name) as? [AXUIElement] ?? []
+}
+
+func role(_ element: AXUIElement) -> String { attribute(element, kAXRoleAttribute) as? String ?? "" }
+
+func text(_ element: AXUIElement) -> String {
+    [kAXTitleAttribute, kAXDescriptionAttribute, "AXAttributedDescription", kAXValueAttribute]
+        .compactMap { name in
+            let value = attribute(element, name)
+            return (value as? String) ?? (value as? NSAttributedString)?.string
+        }
+        .filter { !$0.isEmpty }
+        .joined(separator: " | ")
+}
+
+func descendants(_ element: AXUIElement) -> [AXUIElement] {
+    children(element).flatMap { [$0] + descendants($0) }
+}
+
+func fail(_ message: String) -> Never {
+    FileHandle.standardError.write(Data((message + "\n").utf8))
+    exit(1)
+}
+
+func press(_ element: AXUIElement) {
+    let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
+    // Opening a window can keep the app busy past the limit of the call, and that is not a failure.
+    guard result == .success || result == .cannotComplete else {
+        fail("The press failed with error \(result.rawValue)")
+    }
+}
+
+guard AXIsProcessTrusted() else { fail("This process may not use the accessibility API") }
+guard let app = NSWorkspace.shared.runningApplications.first(where: { $0.localizedName == "backSweep" }) else {
+    fail("backSweep is not running")
+}
+let root = AXUIElementCreateApplication(app.processIdentifier)
+let everything = children(root, kAXWindowsAttribute).flatMap { [$0] + descendants($0) }
+let operand = CommandLine.arguments.dropFirst(2).first ?? ""
+
+switch CommandLine.arguments.dropFirst().first {
+case "open":
+    guard let bar = attribute(root, "AXExtrasMenuBar"), let icon = children(bar as! AXUIElement).first else {
+        fail("The icon is not in the menu bar")
+    }
+    press(icon)
+case "press":
+    // "Clean" must not press "Cleanup preview", and a row can end with its status.
+    let button = everything.first { element in
+        role(element) == kAXButtonRole
+            && text(element).components(separatedBy: " | ").contains { $0 == operand || $0.hasPrefix(operand + ",") }
+    }
+    guard let button else { fail("There is no button named \(operand)") }
+    press(button)
+case "has":
+    print(everything.contains { text($0).contains(operand) })
+case "type":
+    for character in operand + "\r" {
+        for isDown in [true, false] {
+            let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "\r" ? 36 : 0, keyDown: isDown)
+            var codes = Array(String(character).utf16)
+            event?.keyboardSetUnicodeString(stringLength: codes.count, unicodeString: &codes)
+            event?.post(tap: .cghidEventTap)
+            usleep(20_000)
+        }
+    }
+case "dump":
+    for element in everything {
+        var names: CFArray?
+        _ = AXUIElementCopyAttributeNames(element, &names)
+        print(role(element), text(element), role(element) == kAXButtonRole ? "\(names as? [String] ?? [])" : "")
+    }
+default:
+    fail("Usage: ui open | press <name> | has <text> | type <text> | dump")
+}

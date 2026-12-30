@@ -22,7 +22,7 @@ Cubren la búsqueda de `mo`, los argumentos de cada comando, la lectura de lo qu
 
 El formato del código y las traducciones se comprueban mediante:
 
-`swift format lint --recursive --strict Sources Tests Package.swift`
+`swift format lint --recursive --strict Sources Tests scripts Package.swift`
 
 `python3 scripts/check-translations.py`
 

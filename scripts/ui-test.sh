@@ -14,7 +14,8 @@ mkdir -p "$out"
 # A failed step is noted and the test goes on, so one run shows everything that is wrong.
 failures=0
 
-ui() { osascript scripts/ui.applescript "$@"; }
+swiftc scripts/ui.swift -o build/ui
+ui() { build/ui "$@"; }
 
 do_ui() { ui "$@" > /dev/null || failures=$((failures + 1)); }
 
@@ -48,11 +49,6 @@ start() {
     sleep 4
 }
 
-swift - <<'SWIFT' || true
-import CoreGraphics
-let o = [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary
-for m in CGDisplayCopyAllDisplayModes(CGMainDisplayID(), o) as! [CGDisplayMode] { print("mode", m.width, m.height, m.pixelWidth, m.pixelHeight) }
-SWIFT
 start -AppleLanguages '(en)'
 do_ui open
 wait_for 10 "Cleanup preview"

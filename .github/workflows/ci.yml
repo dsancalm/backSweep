@@ -27,7 +27,7 @@ jobs:
         run: brew install mole shellcheck
       - name: Lint
         run: |
-          swift format lint --recursive --strict Sources Tests Package.swift
+          swift format lint --recursive --strict Sources Tests scripts Package.swift
           python3 scripts/check-translations.py
           plutil -lint Resources/Info.plist Resources/*.lproj/Localizable.strings
           shellcheck scripts/*.sh
