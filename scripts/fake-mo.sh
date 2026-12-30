@@ -4,7 +4,7 @@
 set -euo pipefail
 
 for argument in "$@"; do
-    if [[ "$argument" == "--dry-run" ]]; then exec "${REAL_MO:-/opt/homebrew/bin/mo.real}" "$@"; fi
+    if [[ "$argument" == "--dry-run" ]]; then exec "$0.real" "$@"; fi
 done
 
 green=$'\033[0;32m' purple=$'\033[1;35m' gray=$'\033[0;2m' reset=$'\033[0m'
