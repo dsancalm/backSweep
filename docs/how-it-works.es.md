@@ -8,12 +8,12 @@ backSweep no limpia nada por sí misma. Ejecuta el comando `mo`, lee lo que escr
 
 El menú es un `MenuBarExtra` con estilo de ventana, el control que ofrece macOS para este tipo de apps. macOS cierra esa ventana en cuanto otra recibe el foco. Eso es correcto para un menú, pero no para una limpieza que espera una contraseña.
 
-Por este motivo las vistas previas y los comandos se abren en una segunda ventana con forma de burbuja, cuya flecha señala el icono. La burbuja de una vista previa terminada se cierra con un clic fuera. Mientras la vista previa está en marcha permanece, porque macOS puede pedir un permiso en ese momento. La de una limpieza permanece hasta que el usuario sale. Si mientras tanto se abre el menú, la burbuja se aparta, el comando sigue y la misma opción del menú vuelve a mostrarla. Si el comando termina mientras tanto, el menú indica cómo ha acabado y el resultado se conserva hasta que se ve.
+Por este motivo las vistas previas y los comandos se abren en una segunda ventana con forma de burbuja, cuya flecha señala el icono. La burbuja de una vista previa terminada se cierra con un clic fuera. Mientras la vista previa está en marcha permanece, porque macOS puede pedir un permiso en ese momento. La de una limpieza permanece hasta que el usuario sale. Si mientras tanto se abre el menú, la burbuja se aparta, el comando sigue y la misma opción del menú vuelve a mostrarla. Si el comando termina mientras tanto, el menú indica cómo ha acabado y el resultado se conserva hasta que se ve, o hasta que se repite el mismo comando desde una vista previa más reciente.
 
 ## Seguridad
 
 * La parte del código que trabaja en segundo plano solo acepta vistas previas y siempre añade `--dry-run`. Desde ahí no se puede iniciar una limpieza real.
-* Un comando real se abre en la burbuja con una confirmación. Hasta que se pulsa **Limpiar ahora** u **Optimizar ahora** no se inicia ningún proceso.
+* Un comando real se abre en la burbuja con una confirmación. Hasta que se pulsa **Limpiar ahora** u **Optimizar ahora** no se inicia ningún proceso. El segundo clic de un doble clic se ignora, así que no puede confirmar por accidente.
 * Una vista previa nunca pide la contraseña. Mole deja entonces las cachés del sistema fuera del total, y la app lo indica.
 * Mientras hay un comando en marcha, salir de backSweep pide confirmación, porque lo dejaría a medias.
 * **Detener** equivale a Control-C para todo Mole. Algunos pasos de Mole se quedan con el terminal, y ahí la tecla sola pararía el paso y Mole seguiría con el siguiente.

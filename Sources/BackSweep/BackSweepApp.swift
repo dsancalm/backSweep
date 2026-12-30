@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Quitting closes the terminal, and that would cut a cleanup in half.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard let session = model.session, session.phase == .running else { return .terminateNow }
+        guard let session = model.runningSession else { return .terminateNow }
         // The bubble is above every other window and would cover the question.
         model.closeBubble()
         let alert = NSAlert()

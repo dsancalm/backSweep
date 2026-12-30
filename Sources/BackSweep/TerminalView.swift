@@ -135,7 +135,6 @@ private struct TerminalInput: NSViewRepresentable {
             if markedLength > 0 { return interpret(event) }
             switch event.keyCode {
             case 48: window?.selectNextKeyView(self)  // Tab: Mole does not use it, and keyboard users need it.
-            case 76: send("\r")  // Enter on the keypad. AppKit gives it the character of Control-C.
             case 123: send("\u{1B}[D")
             case 124: send("\u{1B}[C")
             case 125: send("\u{1B}[B")
@@ -153,10 +152,11 @@ private struct TerminalInput: NSViewRepresentable {
         /// Return, Delete, Escape or Control-C. AppKit sees an editing command and the terminal needs the character.
         override func doCommand(by selector: Selector) {
             // AppKit uses this private range for keys without a character, such as F1.
-            guard let characters = keyEvent?.characters,
+            guard let keyEvent, let characters = keyEvent.characters,
                 !characters.unicodeScalars.contains(where: { (0xF700...0xF8FF).contains($0.value) })
             else { return }
-            send(characters)
+            // Enter on the keypad comes with the character of Control-C.
+            send(keyEvent.keyCode == 76 ? "\r" : characters)
         }
 
         func insertText(_ string: Any, replacementRange: NSRange) {

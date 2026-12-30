@@ -100,9 +100,10 @@ struct LiveView: View {
                 Button(session.task == .clean ? "Clean now" : "Optimize now", action: session.start)
                     .buttonStyle(ActionButtonStyle(kind: .primary))
             case .running:
+                // Always in the same place, and never where another button was.
+                Button("Stop", action: session.interrupt).buttonStyle(ActionButtonStyle())
                 hint
                 Spacer()
-                Button("Stop", action: session.interrupt).buttonStyle(ActionButtonStyle())
                 if session.prompt == .systemCaches {
                     Button("Skip system caches") { session.send(" ") }.buttonStyle(ActionButtonStyle())
                     Button("Continue with password") { session.send("\r") }

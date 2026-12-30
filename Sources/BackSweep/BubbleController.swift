@@ -102,6 +102,7 @@ final class BubbleController: NSObject {
 
 private final class BubblePanel: NSPanel {
     var onEscape: () -> Void = {}
+    private let shownAt = ProcessInfo.processInfo.systemUptime
 
     init(contentRect: NSRect) {
         super.init(
@@ -118,6 +119,17 @@ private final class BubblePanel: NSPanel {
     }
 
     override var canBecomeKey: Bool { true }
+
+    /// Leaves out the second click of a double click. The first one can change the buttons, and the second would press
+    /// what is now under the pointer, such as the confirmation of a cleanup.
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .leftMouseDown,
+            event.clickCount > 1 || event.timestamp - shownAt < NSEvent.doubleClickInterval
+        {
+            return
+        }
+        super.sendEvent(event)
+    }
 
     override func cancelOperation(_ sender: Any?) {
         onEscape()

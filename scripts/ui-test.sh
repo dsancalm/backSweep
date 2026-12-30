@@ -116,7 +116,7 @@ wait_for 10 "Continue with password"
 shot 8-clean-question
 do_ui press "Continue with password"
 wait_for 10 "What you type now is hidden"
-do_ui type "test⌘-passwordé⌤"
+do_ui type "test⌘-passwordé´⌤"
 wait_for 10 "Admin access granted"
 shot 9-clean-running
 # The menu puts the bubble away, but the command goes on and can be shown again.
@@ -130,6 +130,24 @@ sleep 1
 shot 11-clean-finished
 do_ui press "Exit"
 
+# A double click opens the confirmation and does not confirm, and another one starts Mole and does not answer it.
+do_ui open
+sleep 1
+do_ui press "Cleanup preview"
+wait_for 120 "Nothing was changed"
+sleep 1
+do_ui doubleclick "Clean…"
+wait_for 5 "Nothing has started yet"
+sleep 1
+wait_for 1 "Nothing has started yet"
+do_ui doubleclick "Clean now"
+wait_for 10 "Continue with password"
+sleep 1
+wait_for 1 "Continue with password"
+do_ui press "Stop"
+wait_for 5 "Stopped"
+do_ui press "Exit"
+
 # A command that ends while its bubble is away keeps the result until the user sees it.
 do_ui open
 sleep 1
@@ -141,6 +159,12 @@ do_ui press "Skip system caches"
 do_ui open
 wait_for 30 "Finished"
 shot 11-menu-after-optimizing
+# Preparing the other command does not lose it.
+do_ui press "Clean"
+wait_for 10 "Nothing has started yet"
+do_ui press "Cancel"
+do_ui open
+wait_for 5 "Finished"
 do_ui press "Optimize"
 wait_for 5 "Optimization Complete"
 sleep 1

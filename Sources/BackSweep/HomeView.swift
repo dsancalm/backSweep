@@ -28,7 +28,7 @@ struct HomeView: View {
                         MenuRow(title: task.title, action: { model.openSession(task) }) {
                             task.icon(size: 17)
                         } trailing: {
-                            SessionStatus(phase: model.session?.task == task ? model.session?.phase : nil)
+                            SessionStatus(phase: model.sessions[task]?.phase)
                         }
                         .disabled(runningTask != nil && runningTask != task)
                     }
@@ -44,9 +44,7 @@ struct HomeView: View {
         }
     }
 
-    private var runningTask: MoleTask? {
-        model.session?.phase == .running ? model.session?.task : nil
-    }
+    private var runningTask: MoleTask? { model.runningSession?.task }
 
     private var cleanable: CleanReport? {
         guard let run = model.previews[.clean], run.phase == .finished, run.clean.totalBytes > 0 else { return nil }

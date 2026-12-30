@@ -8,12 +8,12 @@ backSweep does not clean anything by itself. It runs the `mo` command, reads wha
 
 The menu is a `MenuBarExtra` in window style, the control that macOS offers for this kind of app. macOS closes that window as soon as another one takes the focus. That is right for a menu, but not for a cleanup that waits for a password.
 
-For this reason the previews and the commands open in a second window with the shape of a bubble, whose arrow points to the icon. The bubble of a finished preview closes with a click outside. While the preview is running it stays, because macOS may ask for a permission at that moment. The bubble of a cleanup stays until the user exits. If the menu is opened in the meantime, the bubble is put away, the command goes on, and the same menu entry shows it again. If the command ends in the meantime, the menu says how it ended and the result is kept until it is seen.
+For this reason the previews and the commands open in a second window with the shape of a bubble, whose arrow points to the icon. The bubble of a finished preview closes with a click outside. While the preview is running it stays, because macOS may ask for a permission at that moment. The bubble of a cleanup stays until the user exits. If the menu is opened in the meantime, the bubble is put away, the command goes on, and the same menu entry shows it again. If the command ends in the meantime, the menu says how it ended and the result is kept until it is seen, or until a newer preview is used to run the same command again.
 
 ## Safety
 
 * The part of the code that works in the background only accepts previews, and it always adds `--dry-run`. A real cleanup cannot be started from there.
-* A real command opens in the bubble with a confirmation. Until **Clean now** or **Optimize now** is pressed, no process is started.
+* A real command opens in the bubble with a confirmation. Until **Clean now** or **Optimize now** is pressed, no process is started. The second click of a double click is ignored, so it cannot confirm by accident.
 * A preview never asks for the password. Mole then leaves the system caches out of the total, and the app says so.
 * While a command is running, quitting backSweep asks for confirmation, because it would stop the command halfway.
 * **Stop** is Control-C for the whole of Mole. Some steps of Mole take the terminal for themselves, and there the key alone would stop the step and Mole would go on with the next one.

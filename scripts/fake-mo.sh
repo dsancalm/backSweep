@@ -25,7 +25,7 @@ if [[ "$choice" != " " ]]; then
     IFS= read -rs password
     password="$choice$password"
     printf '\n'
-    if [[ "$password" == "test-passwordé" ]]; then
+    if [[ "$password" == "test-passwordé´" ]]; then
         printf '%s✓%s Admin access granted\n\n' "$green" "$reset"
     else
         printf 'Authentication failed with %q\n\n' "$password"
