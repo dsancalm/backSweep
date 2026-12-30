@@ -64,7 +64,7 @@ final class AppModel: ObservableObject {
         // A cancelled process can still print while it closes.
         guard processes[task] === process else { return }
         // The bubble grows with each part that Mole finds.
-        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : Theme.reveal) {
+        withAnimation(Theme.reveal) {
             switch event {
             case .line(let line):
                 previews[task]?.consume(line: line)
@@ -80,10 +80,11 @@ final class AppModel: ObservableObject {
     // MARK: Live session
 
     /// Opens the window where the real command runs. Nothing starts until the user confirms there.
-    func openSession(_ task: MoleTask) {
+    /// A command that ended while its bubble was away still has a result to show, unless a newer preview asks to
+    /// run it again.
+    func openSession(_ task: MoleTask, replacingResult: Bool = false) {
         guard let mole else { return }
-        // A command that ended while its bubble was away still has a result to show.
-        if session == nil || (session?.task != task && session?.phase != .running) {
+        if session == nil || (session?.phase != .running && (replacingResult || session?.task != task)) {
             let session = LiveSession(task: task, executable: mole)
             session.onPhaseChange = { [weak self] in self?.sessionPhaseDidChange() }
             self.session = session

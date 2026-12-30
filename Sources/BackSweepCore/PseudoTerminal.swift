@@ -44,6 +44,12 @@
             var descriptor: Int32 = -1
             let child = forkpty(&descriptor, nil, nil, &size)
             if child == 0 {
+                // Delete removes a whole letter and not one byte, or an accent would leave a trace in the password.
+                var settings = termios()
+                if tcgetattr(0, &settings) == 0 {
+                    settings.c_iflag |= tcflag_t(IUTF8)
+                    tcsetattr(0, TCSANOW, &settings)
+                }
                 for inherited in Int32(3)..<256 { close(inherited) }
                 chdir(home)
                 execve(path, &argv, &envp)

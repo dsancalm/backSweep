@@ -66,25 +66,24 @@ case "press":
 case "has":
     print(everything.contains { text($0).contains(operand) })
 case "type":
-    // An accented e is typed with its dead key, and ⌘ stands for Command-A, which must not write anything.
-    let keys: [Character: [CGEventFlags]] = ["é": [.maskAlternate, []], "⌘": [.maskCommand]]
-    for character in operand + "\r" {
-        for flags in keys[character] ?? [] {
+    // Keys that are pressed by their code: an accent with its dead key, Command-A, which must not write anything,
+    // the Enter of the keypad and Escape.
+    let keys: [Character: (code: CGKeyCode, flags: [CGEventFlags])] = [
+        "é": (14, [.maskAlternate, []]), "⌘": (0, [.maskCommand]), "⌤": (76, [[]]), "⎋": (53, [[]]),
+    ]
+    for character in operand {
+        let key = keys[character]
+        for flags in key?.flags ?? [[]] {
             for isDown in [true, false] {
-                let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "é" ? 14 : 0, keyDown: isDown)
+                let event = CGEvent(keyboardEventSource: nil, virtualKey: key?.code ?? 0, keyDown: isDown)
                 event?.flags = flags
+                if key == nil {
+                    var codes = Array(String(character).utf16)
+                    event?.keyboardSetUnicodeString(stringLength: codes.count, unicodeString: &codes)
+                }
                 event?.post(tap: .cghidEventTap)
                 usleep(20_000)
             }
-        }
-        if keys[character] != nil { continue }
-        for isDown in [true, false] {
-            let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "\r" ? 36 : 0, keyDown: isDown)
-            event?.flags = []
-            var codes = Array(String(character).utf16)
-            event?.keyboardSetUnicodeString(stringLength: codes.count, unicodeString: &codes)
-            event?.post(tap: .cghidEventTap)
-            usleep(20_000)
         }
     }
 case "window":

@@ -15,6 +15,10 @@ printf '%s➤%s System caches need sudo. %sEnter%s continue, %sSpace%s skip: ' \
     "$purple" "$reset" "$green" "$reset" "$gray" "$reset"
 IFS= read -rsn1 choice
 printf '\r\033[K'
+if [[ "$choice" == $'\033' ]]; then
+    printf '%sCanceled%s\n' "$gray" "$reset"
+    exit 0
+fi
 if [[ -z "$choice" ]]; then
     printf '%s➤%s Enter your credentials:\nPassword:' "$purple" "$reset"
     IFS= read -rs password
@@ -38,5 +42,7 @@ for section in "User essentials" "App caches" "Browsers" "Cloud & Office" "Devel
     printf '\r\033[2K  %s✓%s %s cache · 12 items, %s34.5MB%s\n\n' "$green" "$reset" "$section" "$green" "$reset"
 done
 printf '======================================================================\n'
-printf '%sCleanup complete%s\nRemoved: 310.5MB · 108 items\n' "$purple" "$reset"
+summary="Cleanup complete"
+if [[ "${1:-}" == "optimize" ]]; then summary="Optimization Complete"; fi
+printf '%s%s%s\nRemoved: 310.5MB · 108 items\n' "$purple" "$summary" "$reset"
 printf '======================================================================\n\n'

@@ -31,7 +31,11 @@ enum Theme {
         series.indices.contains(index) ? series[index] : rest
     }
 
-    static let reveal = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.28)
+    /// `nil` when the user asks macOS for less motion, so the change is immediate.
+    static var reveal: Animation? {
+        NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+            ? nil : .timingCurve(0.22, 1, 0.36, 1, duration: 0.28)
+    }
 
     private static func color(light: UInt32, dark: UInt32) -> Color {
         Color(

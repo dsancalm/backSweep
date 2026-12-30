@@ -12,7 +12,7 @@
 "backSweep is not affiliated with Mole" = "backSweep no es una app oficial de Mole";
 "Quit" = "Salir";
 "backSweep, running" = "backSweep, en marcha";
-"backSweep, the last preview failed" = "backSweep, la última vista previa ha fallado";
+"backSweep, something failed" = "backSweep, algo ha fallado";
 
 /* Mole is missing */
 "Mole is not installed" = "Mole no está instalado";

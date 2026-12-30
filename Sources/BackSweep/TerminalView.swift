@@ -136,6 +136,7 @@ private struct TerminalInput: NSViewRepresentable {
             if markedLength > 0 { return interpret(event) }
             switch event.keyCode {
             case 48: window?.selectNextKeyView(self)  // Tab: Mole does not use it, and keyboard users need it.
+            case 76: send("\r")  // Enter on the keypad. AppKit gives it the character of Control-C.
             case 123: send("\u{1B}[D")
             case 124: send("\u{1B}[C")
             case 125: send("\u{1B}[B")

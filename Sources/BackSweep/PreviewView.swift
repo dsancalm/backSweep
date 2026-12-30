@@ -99,7 +99,7 @@ struct PreviewView: View {
                 Button("Repeat") { model.startPreview(task) }
                     .buttonStyle(ActionButtonStyle(kind: run.hasFailed ? .primary : .secondary))
                 if !run.hasFailed {
-                    Button(task == .clean ? "Clean…" : "Optimize…") { model.openSession(task) }
+                    Button(task == .clean ? "Clean…" : "Optimize…") { model.openSession(task, replacingResult: true) }
                         .buttonStyle(ActionButtonStyle(kind: .primary))
                 }
             }

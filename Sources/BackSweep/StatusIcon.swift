@@ -47,7 +47,7 @@ struct StatusLabel: View {
         switch icon.state {
         case .idle: Text(verbatim: "backSweep")
         case .running: Text("backSweep, running")
-        case .attention: Text("backSweep, the last preview failed")
+        case .attention: Text("backSweep, something failed")
         }
     }
 }

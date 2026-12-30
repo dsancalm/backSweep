@@ -40,7 +40,8 @@ jobs:
               gh api "repos/$GITHUB_REPOSITORY/commits/$commit/pulls" --jq '.[] | select(.merged_at) | .title'
           done | sort -u > titles.txt
           cat titles.txt
-          echo "version=$(python3 scripts/next_version.py "$last" < titles.txt)" >> "$GITHUB_OUTPUT"
+          version="$(python3 scripts/next_version.py "$last" < titles.txt)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
   release:
     name: Build and publish

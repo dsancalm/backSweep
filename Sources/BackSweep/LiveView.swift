@@ -28,11 +28,11 @@ struct LiveView: View {
         switch session.phase {
         case .ready: Text("Nothing has started yet")
         case .running: Text("Running. You can stop it at any time.")
-        case .finished(0):
+        case .finished(.completed):
             Text(Image(systemName: "checkmark.circle.fill")).foregroundColor(Theme.success) + Text(verbatim: " ")
                 + Text("Finished")
-        case .finished where session.phase.wasStopped: Text("Stopped")
-        case .finished(let code): Text("Ended with code \(Int(code))")
+        case .finished(.stopped): Text("Stopped")
+        case .finished(.failed(let code)): Text("Ended with code \(Int(code))")
         case .failed: Text("Could not start")
         }
     }

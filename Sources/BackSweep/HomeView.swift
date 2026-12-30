@@ -199,13 +199,15 @@ private struct SessionStatus: View {
             Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
         case .running:
             RunningLabel()
-        case .finished(0):
+        case .finished(.completed):
             HStack(spacing: 5) {
                 Text("Finished")
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
             }
-        case .finished, .failed:
-            if phase?.wasStopped == true { Text("Stopped") } else { FailedLabel() }
+        case .finished(.stopped):
+            Text("Stopped")
+        case .finished(.failed), .failed:
+            FailedLabel()
         }
     }
 }

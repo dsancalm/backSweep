@@ -53,6 +53,15 @@
             XCTAssertFalse(result.text.contains("hunter2"))
         }
 
+        func testDeleteRemovesAWholeAccentedLetterFromAPassword() throws {
+            let result = try run("printf 'Password: '; read -rs p; echo; [ \"$p\" = hunter2 ] && echo granted") {
+                terminal, output in
+                wait { output.text.contains("Password: ") && !terminal.echoesInput }
+                terminal.send(Data("é\u{7F}hunter2\r".utf8))
+            }
+            XCTAssertTrue(result.text.contains("granted"))
+        }
+
         func testInterruptBehavesLikeControlC() throws {
             let result = try run("trap 'echo stopped; exit 130' INT; echo ready; while :; do sleep 0.1; done") {
                 terminal, output in

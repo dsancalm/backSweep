@@ -7,17 +7,13 @@ final class LiveSession: ObservableObject {
     enum Phase: Equatable {
         case ready
         case running
-        case finished(exitCode: Int32)
+        case finished(LiveOutcome)
         case failed(String)
-
-        /// Control-C and a termination signal are the user's own doing.
-        var wasStopped: Bool { self == .finished(exitCode: 130) || self == .finished(exitCode: 143) }
 
         var hasFailed: Bool {
             switch self {
-            case .ready, .running: false
-            case .finished(let code): code != 0 && !wasStopped
-            case .failed: true
+            case .ready, .running, .finished(.completed), .finished(.stopped): false
+            case .finished(.failed), .failed: true
             }
         }
     }
@@ -82,8 +78,9 @@ final class LiveSession: ObservableObject {
     }
 
     private func finish(_ code: Int32) {
-        phase = .finished(exitCode: code)
         refresh()
+        phase = .finished(LiveOutcome(task: task, exitCode: code, screen: screen))
+        hidesInput = false
         terminal = nil
     }
 }
