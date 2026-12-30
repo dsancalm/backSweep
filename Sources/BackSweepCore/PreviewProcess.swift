@@ -29,10 +29,12 @@ public final class PreviewProcess: @unchecked Sendable {
         let (stream, continuation) = AsyncStream.makeStream(of: Event.self)
         let endOfOutput = DispatchSemaphore(value: 0)
         process.terminationHandler = { [weak self] process in
-            // A child launched while the signal was on its way can miss it. By now Mole launches no more.
-            self?.signalCancelledGroup(SIGTERM)
-            // A helper that outlives Mole could keep the pipe open, so the wait has a limit.
-            _ = endOfOutput.wait(timeout: .now() + 2)
+            // A child launched while the signal is on its way misses it, so a cancelled group gets it until the
+            // output closes. A helper that outlives Mole could keep the pipe open, so the wait has a limit.
+            let limit = Date().addingTimeInterval(2)
+            repeat {
+                self?.signalCancelledGroup(SIGTERM)
+            } while endOfOutput.wait(timeout: .now() + 0.05) == .timedOut && Date() < limit
             continuation.yield(.exited(process.terminationStatus))
             continuation.finish()
         }
