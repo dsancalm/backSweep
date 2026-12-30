@@ -50,7 +50,7 @@ backSweep busca `mo` en `/opt/homebrew/bin` y `/usr/local/bin`.
 ## Instalación
 
 1. Descargue el archivo `.zip` de la última versión desde [Releases](https://github.com/dsancalm/backSweep/releases) y ábralo.
-2. Mueva `backSweep.app` a la carpeta Aplicaciones y ábrala. macOS muestra un aviso, porque la app no está certificada por Apple.
+2. Mueva `backSweep.app` a la carpeta Aplicaciones y ábrala. macOS muestra un aviso, porque la app no está certificada ante notario por Apple.
 3. Abra Ajustes del Sistema, entre en Privacidad y seguridad, baje hasta el final y pulse **Abrir igualmente**. Apple describe este paso en [Abrir apps de forma segura en el Mac](https://support.apple.com/es-es/102445).
 
 La escoba aparece entonces en la barra de menús. No hay icono en el Dock.
