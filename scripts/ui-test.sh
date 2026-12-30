@@ -21,6 +21,9 @@ do_ui() { ui "$@" > /dev/null || failures=$((failures + 1)); }
 
 shot() { screencapture -x "$out/$1.png"; }
 
+# Only the bubble, on a transparent background, for the README.
+shot_window() { screencapture -x -o -l "$(ui window)" "$out/$1.png" || failures=$((failures + 1)); }
+
 dark() {
     osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $1" ||
         failures=$((failures + 1))
@@ -62,7 +65,7 @@ for target in com.apple.systemevents com.apple.finder; do
 done
 killall tccd || true
 
-start -AppleLanguages '(en)'
+start -AppleLanguages '(en)' -AppleLocale en_US
 do_ui open
 wait_for 10 "Cleanup preview"
 shot 1-menu
@@ -73,10 +76,18 @@ shot 2-preview-running
 wait_for 120 "Nothing was changed"
 sleep 1
 shot 3-preview-finished
+shot_window preview-light
 dark true
 shot 3-preview-finished-dark
+shot_window preview-dark
 dark false
 
+do_ui press "Bars"
+do_ui press "Folder"
+sleep 1
+shot 4-preview-bars
+do_ui press "Ring"
+do_ui press "Category"
 do_ui press "Full output"
 sleep 1
 shot 4-preview-output
@@ -119,19 +130,44 @@ sleep 1
 shot 11-clean-finished
 do_ui press "Exit"
 
-start -AppleLanguages '(es)'
+start -AppleLanguages '(es)' -AppleLocale es_ES
 do_ui open
 wait_for 10 "Vista previa de limpieza"
 do_ui press "Vista previa de limpieza"
 wait_for 120 "No se ha cambiado nada"
 sleep 1
 shot 12-spanish
+shot_window preview-es-light
 dark true
 shot 13-spanish-dark
+shot_window preview-es-dark
 do_ui open
 sleep 1
 shot 14-spanish-menu-dark
 dark false
+
+# A preview that fails has to say so in the bubble and in the menu.
+start -AppleLanguages '(en)' -AppleLocale en_US
+printf '#!/bin/bash\necho "Something went wrong"\nexit 3\n' | sudo tee "$mo" > /dev/null
+do_ui open
+sleep 1
+do_ui press "Cleanup preview"
+wait_for 10 "It ended with code 3"
+shot 15-preview-failed
+do_ui open
+wait_for 5 "Failed"
+shot 16-menu-failed
+
+# Without Mole the menu explains how to install it.
+sudo rm "$mo"
+do_ui press "Quit"
+start -AppleLanguages '(en)' -AppleLocale en_US
+do_ui open
+wait_for 10 "Mole is not installed"
+do_ui press "Copy"
+sleep 1
+shot 17-mole-missing
+[[ "$(pbpaste)" == "brew install mole" ]] || { echo "The command was not copied" >&2; failures=$((failures + 1)); }
 
 echo "$failures failed steps"
 ((failures == 0))

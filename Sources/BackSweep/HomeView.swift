@@ -41,7 +41,7 @@ struct HomeView: View {
             footer
         }
         .padding(12)
-        .frame(width: 320)
+        .frame(width: 332)
         .background(Theme.background)
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             model.findMole()
@@ -151,8 +151,8 @@ private struct MenuRow<Icon: View, Trailing: View>: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 icon.frame(width: 20).accessibilityHidden(true)
-                Text(title).font(.system(size: 13, weight: .medium))
-                Spacer()
+                Text(title).font(.system(size: 13, weight: .medium)).lineLimit(1).layoutPriority(1)
+                Spacer(minLength: 0)
                 trailing.font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
             }
             .padding(.horizontal, 10)

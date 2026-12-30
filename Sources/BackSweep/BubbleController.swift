@@ -25,6 +25,7 @@ final class BubbleController: NSObject {
             self, selector: #selector(windowDidBecomeKey), name: NSWindow.didBecomeKeyNotification, object: nil)
     }
 
+    /// `size` is the largest the bubble can be. Below that its height follows the content.
     func show(_ content: some View, size: CGSize, closesOnClickOutside: @escaping () -> Bool) {
         Self.closeMenu()
         panel?.orderOut(nil)
@@ -38,9 +39,13 @@ final class BubbleController: NSObject {
 
         let panel = BubblePanel(contentRect: frame)
         panel.contentView = NSHostingView(
-            rootView: BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin) {
-                content.frame(width: size.width, height: size.height)
-            })
+            rootView: VStack(spacing: 0) {
+                BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin) {
+                    content.frame(width: size.width)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(width: width, height: height))
         panel.onEscape = { [weak self] in self?.close() }
         self.panel = panel
         self.closesOnClickOutside = closesOnClickOutside

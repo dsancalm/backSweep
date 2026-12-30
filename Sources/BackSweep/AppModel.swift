@@ -61,14 +61,17 @@ final class AppModel: ObservableObject {
     private func receive(_ event: PreviewProcess.Event, for task: MoleTask, from process: PreviewProcess) {
         // A cancelled process can still print while it closes.
         guard processes[task] === process else { return }
-        switch event {
-        case .line(let line):
-            previews[task]?.consume(line: line)
-        case .exited(let code):
-            processes[task] = nil
-            previews[task]?.loadDetails()
-            previews[task]?.end(exitCode: code)
-            updateIcon()
+        // The bubble grows with each part that Mole finds.
+        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : Theme.reveal) {
+            switch event {
+            case .line(let line):
+                previews[task]?.consume(line: line)
+            case .exited(let code):
+                processes[task] = nil
+                previews[task]?.loadDetails()
+                previews[task]?.end(exitCode: code)
+                updateIcon()
+            }
         }
     }
 

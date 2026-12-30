@@ -20,7 +20,8 @@ struct BreakdownChart: View {
             switch style {
             case .ring:
                 RingChart(
-                    breakdown: breakdown, total: total, isRunning: isRunning, highlighted: $highlighted
+                    breakdown: breakdown, total: total, isMeasuring: isRunning && report.totalBytes == 0,
+                    isRunning: isRunning, highlighted: $highlighted
                 )
                 .frame(width: 168, height: 168)
             case .bars:
@@ -36,8 +37,7 @@ struct BreakdownChart: View {
     }
 
     private var total: Text {
-        if isRunning, report.totalBytes == 0 { return Text(verbatim: "…") }
-        return Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
+        Text(verbatim: report.totalBytes.formattedSize + (report.isPartial ? "+" : ""))
     }
 
     private var controls: some View {
@@ -46,7 +46,8 @@ struct BreakdownChart: View {
                 Image(systemName: "chart.pie").tag(ChartStyle.ring).accessibilityLabel(Text("Ring"))
                 Image(systemName: "chart.bar.xaxis").tag(ChartStyle.bars).accessibilityLabel(Text("Bars"))
             }
-            .frame(width: 76)
+            .frame(width: 76, alignment: .leading)
+            Spacer(minLength: 0)
             Picker("Group by", selection: $grouping) {
                 Text("Category").tag(ChartGrouping.category)
                 Text("Folder").tag(ChartGrouping.folder)
@@ -57,7 +58,7 @@ struct BreakdownChart: View {
                 }
             }
             .pickerStyle(.menu)
-            .frame(width: 116)
+            .frame(width: 116, alignment: .trailing)
         }
         .pickerStyle(.segmented)
         .labelsHidden()
@@ -112,6 +113,7 @@ private func name(of slice: Breakdown.Slice) -> Text {
 private struct RingChart: View {
     let breakdown: Breakdown
     let total: Text
+    let isMeasuring: Bool
     let isRunning: Bool
     @Binding var highlighted: Int?
 
@@ -147,12 +149,16 @@ private struct RingChart: View {
     @ViewBuilder private var center: some View {
         let active = breakdown.slices.first { $0.id == highlighted }
         VStack(spacing: 2) {
-            (active.map { Text(verbatim: $0.bytes.formattedSize) } ?? total)
-                .font(.system(size: 24, weight: .semibold))
-                .minimumScaleFactor(0.6)
-            (active.map(name(of:)) ?? Text("can be cleaned"))
-                .font(.system(size: 11))
-                .foregroundStyle(Theme.secondaryText)
+            if isMeasuring {
+                Text("measuring…").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+            } else {
+                (active.map { Text(verbatim: $0.bytes.formattedSize) } ?? total)
+                    .font(.system(size: 24, weight: .semibold))
+                    .minimumScaleFactor(0.6)
+                (active.map(name(of:)) ?? Text("can be cleaned"))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.secondaryText)
+            }
         }
         .lineLimit(1)
         .animation(nil, value: highlighted)

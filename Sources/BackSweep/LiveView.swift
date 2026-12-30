@@ -21,13 +21,16 @@ struct LiveView: View {
             footer
         }
         .padding(16)
+        .frame(height: Self.size.height)
     }
 
     private var status: Text {
         switch session.phase {
         case .ready: Text("Nothing has started yet")
         case .running: Text("Running. You can stop it at any time.")
-        case .finished(0): Text("Finished")
+        case .finished(0):
+            Text(Image(systemName: "checkmark.circle.fill")).foregroundColor(Theme.success) + Text(verbatim: " ")
+                + Text("Finished")
         case .finished(130), .finished(143): Text("Stopped")
         case .finished(let code): Text("Ended with code \(Int(code))")
         case .failed: Text("Could not start")
@@ -52,11 +55,13 @@ struct LiveView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 420)
-            Text("If it needs your password, type it here. backSweep passes it to macOS and never keeps it.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Theme.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 420)
+            Text(
+                "If it needs your password, you will type it in this window. backSweep passes it to macOS and never keeps it."
+            )
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Theme.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: 420)
             Spacer()
         }
         .font(.system(size: 13))

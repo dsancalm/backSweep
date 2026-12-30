@@ -46,7 +46,10 @@
 "Not available on this Mac" = "No disponible en este Mac";
 "Need your attention" = "Necesita tu atención";
 
+"What Mole checked" = "Lo que ha revisado Mole";
+
 /* Chart */
+"measuring…" = "midiendo…";
 "can be cleaned" = "se pueden limpiar";
 "Chart" = "Gráfico";
 "Ring" = "Anillo";
@@ -87,7 +90,7 @@
 "Optimize this Mac?" = "¿Optimizar este Mac?";
 "Mole will empty the Trash and delete caches, logs and leftovers of apps you removed. It does not ask again and it cannot be undone." = "Mole vaciará la Papelera y borrará cachés, registros y restos de apps que ya quitaste. No vuelve a preguntar y no se puede deshacer.";
 "Mole will refresh system caches and services and repair common problems. It changes your system." = "Mole renovará cachés y servicios del sistema y reparará problemas habituales. Hace cambios en el sistema.";
-"If it needs your password, type it here. backSweep passes it to macOS and never keeps it." = "Si necesita tu contraseña, escríbela aquí. backSweep se la pasa a macOS y nunca la guarda.";
+"If it needs your password, you will type it in this window. backSweep passes it to macOS and never keeps it." = "Si necesita tu contraseña, la escribirás en esta ventana. backSweep se la pasa a macOS y nunca la guarda.";
 "Mole could not start" = "Mole no se ha podido iniciar";
 "See the preview first" = "Ver antes la vista previa";
 "Clean now" = "Limpiar ahora";

@@ -1,6 +1,6 @@
 // Small remote control for the interface test. It reads the app through the accessibility API, as VoiceOver does,
 // so a control without a name is also a failure here.
-// Usage: ui open | press <name> | has <text> | type <text> | dump
+// Usage: ui open | press <name> | has <text> | type <text> | window | dump
 import AppKit
 
 func attribute(_ element: AXUIElement, _ name: String) -> Any? {
@@ -58,7 +58,7 @@ case "open":
 case "press":
     // "Clean" must not press "Cleanup preview", and a row can end with its status.
     let button = everything.first { element in
-        role(element) == kAXButtonRole
+        [kAXButtonRole, kAXRadioButtonRole].contains(role(element))
             && text(element).components(separatedBy: " | ").contains { $0 == operand || $0.hasPrefix(operand + ",") }
     }
     guard let button else { fail("There is no button named \(operand)") }
@@ -75,6 +75,16 @@ case "type":
             usleep(20_000)
         }
     }
+case "window":
+    // Number of the largest window, for screencapture.
+    let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+    let windows = list.filter { $0[kCGWindowOwnerPID as String] as? pid_t == app.processIdentifier }
+    let area = { (window: [String: Any]) -> CGFloat in
+        let bounds = window[kCGWindowBounds as String] as? [String: CGFloat] ?? [:]
+        return (bounds["Width"] ?? 0) * (bounds["Height"] ?? 0)
+    }
+    guard let window = windows.max(by: { area($0) < area($1) }) else { fail("There is no window") }
+    print(window[kCGWindowNumber as String] ?? "")
 case "dump":
     for element in everything {
         var names: CFArray?
@@ -82,5 +92,5 @@ case "dump":
         print(role(element), text(element), role(element) == kAXButtonRole ? "\(names as? [String] ?? [])" : "")
     }
 default:
-    fail("Usage: ui open | press <name> | has <text> | type <text> | dump")
+    fail("Usage: ui open | press <name> | has <text> | type <text> | window | dump")
 }

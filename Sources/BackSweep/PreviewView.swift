@@ -19,20 +19,24 @@ struct PreviewView: View {
             if showsLog {
                 LogView(lines: run.log)
             } else {
-                ScrollView {
-                    VStack(spacing: 14) {
-                        failure
-                        switch task {
-                        case .clean: CleanResult(run: run)
-                        case .optimize: OptimizeResult(run: run)
-                        }
-                    }
-                    .padding(1)
+                ViewThatFits(in: .vertical) {
+                    result
+                    ScrollView { result }
                 }
             }
             footer
         }
         .padding(16)
+    }
+
+    private var result: some View {
+        VStack(spacing: 14) {
+            failure
+            switch task {
+            case .clean: CleanResult(run: run)
+            case .optimize: OptimizeResult(run: run)
+            }
+        }
     }
 
     private var status: Text {
@@ -76,7 +80,7 @@ struct PreviewView: View {
     private var footer: some View {
         HStack(spacing: 8) {
             Button {
-                showsLog.toggle()
+                withAnimation(Theme.reveal) { showsLog.toggle() }
             } label: {
                 Label(showsLog ? "Summary" : "Full output", systemImage: showsLog ? "chart.pie" : "text.alignleft")
             }
@@ -130,6 +134,8 @@ private struct OptimizeResult: View {
         VStack(alignment: .leading, spacing: 10) {
             if run.optimize.steps.isEmpty, run.phase == .running {
                 SweepIndicator(lineWidth: 3).frame(width: 40, height: 40).frame(maxWidth: .infinity).padding(40)
+            } else {
+                Text("What Mole checked").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
             }
             ForEach(Array(run.optimize.steps.enumerated()), id: \.offset) { _, step in
                 VStack(alignment: .leading, spacing: 2) {
@@ -245,5 +251,6 @@ private struct LogView: View {
             .textSelection(.enabled)
         }
         .card(padding: 12)
+        .transaction { $0.animation = nil }
     }
 }
