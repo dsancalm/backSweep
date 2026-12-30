@@ -126,7 +126,12 @@ private final class BubblePanel: NSPanel {
     /// what is now under the pointer, such as the confirmation of a cleanup.
     override func sendEvent(_ event: NSEvent) {
         if event.type == .leftMouseDown {
-            ignoresClick = event.clickCount > 1 || event.timestamp - shownAt < NSEvent.doubleClickInterval
+            let shownFor = ProcessInfo.processInfo.systemUptime - shownAt
+            ignoresClick = event.clickCount > 1 || shownFor < NSEvent.doubleClickInterval
+            let trace = "\(event.clickCount) \(event.timestamp - shownAt) \(shownFor) \(NSEvent.doubleClickInterval)\n"
+            let file = "/tmp/clicks.txt"
+            let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
+            try? (old + trace).write(toFile: file, atomically: true, encoding: .utf8)
         }
         let isClick = [.leftMouseDown, .leftMouseDragged, .leftMouseUp].contains(event.type)
         if !(isClick && ignoresClick) { super.sendEvent(event) }

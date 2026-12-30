@@ -250,5 +250,6 @@ sleep 1
 shot 17-mole-missing
 [[ "$(pbpaste)" == "brew install mole" ]] || { echo "The command was not copied" >&2; failures=$((failures + 1)); }
 
+sed "s/^/click /" /tmp/clicks.txt >&2 || true
 echo "$failures failed steps"
 ((failures == 0))
