@@ -110,5 +110,5 @@ La primera versión de backSweep se construyó sin consultar cada paso con el re
 
 * **Decisión:** tras tres revisiones independientes con fallos, se autorizan hasta tres más antes de fusionar.
 * **Motivo:** la app lanza un comando que borra sin preguntar, y la tercera revisión aún encontró fallos en esa parte.
-* **Impacto:** cada revisión gasta unos 280.000 tokens y tarda unos diez minutos. Si la sexta también encuentra fallos que impidan publicar, no se fusiona. La sexta encontró dos, ya corregidos, así que la fusión queda pendiente de la respuesta del autor.
+* **Impacto:** cada revisión gasta unos 280.000 tokens y tarda unos diez minutos. Si la sexta también encuentra fallos que impidan publicar, no se fusiona. La sexta encontró dos y el autor pidió otras tres rondas. Esa ampliación ya no es una decisión automática.
 * **Alternativa:** fusionar con lo corregido y dejar que los fallos restantes aparezcan en la prueba manual.

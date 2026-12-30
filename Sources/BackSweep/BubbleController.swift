@@ -126,6 +126,10 @@ private final class BubblePanel: NSPanel {
 
     override var canBecomeKey: Bool { true }
 
+    /// AppKit would move the window below the menu bar, and the arrow away from the icon: the room for the shadow
+    /// overlaps the bar.
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+
     /// Leaves out the second click of a double click. The first one can change the buttons, and the second would press
     /// what is now under the pointer, such as the confirmation of a cleanup.
     override func sendEvent(_ event: NSEvent) {

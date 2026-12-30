@@ -60,7 +60,12 @@ wait_for 10 "Cleanup preview"
 do_ui press "Cleanup preview"
 wait_for 120 "Nothing was changed"
 shot 0-permission
-ui order
+order="$(ui order)"
+if [[ "$(grep -m 1 -oE '^(backSweep|UserNotificationCenter)' <<< "$order")" != UserNotificationCenter ]]; then
+    echo "The question of macOS is not in front of the bubble:" >&2
+    echo "$order" >&2
+    failures=$((failures + 1))
+fi
 pkill -x backSweep || true
 killall UserNotificationCenter || true
 
