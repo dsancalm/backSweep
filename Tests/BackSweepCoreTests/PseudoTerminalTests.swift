@@ -72,6 +72,19 @@
             XCTAssertEqual(result.exitCode, 130)
         }
 
+        func testInterruptStopsMoleAndNotOnlyTheStepThatHasTheTerminal() throws {
+            // With `set -m` bash lends the terminal to each step, as Mole does with the ones that have a time limit.
+            let step = "(trap 'echo step stopped; exit 1' INT; echo ready; while :; do sleep 0.1; done)"
+            let result = try run("set -m; trap 'echo all stopped; exit 130' INT; \(step); echo next step") {
+                terminal, output in
+                wait { output.text.contains("ready") }
+                terminal.interrupt()
+            }
+            XCTAssertTrue(result.text.contains("all stopped"))
+            XCTAssertFalse(result.text.contains("next step"))
+            XCTAssertEqual(result.exitCode, 130)
+        }
+
         func testAllTheOutputArrivesBeforeTheExit() throws {
             let result = try run("seq 1 5000")
             XCTAssertTrue(result.text.hasSuffix("5000\r\n"))

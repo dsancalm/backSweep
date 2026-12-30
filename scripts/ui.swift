@@ -1,6 +1,6 @@
 // Small remote control for the interface test. It reads the app through the accessibility API, as VoiceOver does,
 // so a control without a name is also a failure here.
-// Usage: ui open | press <name> | has <text> | type <text> | window | dump
+// Usage: ui open | press <name> | has <text> | type <text> | quit | window | dump
 import AppKit
 
 func attribute(_ element: AXUIElement, _ name: String) -> Any? {
@@ -86,6 +86,9 @@ case "type":
             }
         }
     }
+case "quit":
+    // What macOS does when the user logs out.
+    guard app.terminate() else { fail("The app did not accept the request to quit") }
 case "window":
     // Number of the largest window, for screencapture.
     let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
@@ -103,5 +106,5 @@ case "dump":
         print(role(element), text(element), role(element) == kAXButtonRole ? "\(names as? [String] ?? [])" : "")
     }
 default:
-    fail("Usage: ui open | press <name> | has <text> | type <text> | window | dump")
+    fail("Usage: ui open | press <name> | has <text> | type <text> | quit | window | dump")
 }

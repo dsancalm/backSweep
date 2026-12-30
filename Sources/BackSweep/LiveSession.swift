@@ -71,6 +71,7 @@ final class LiveSession: ObservableObject {
 
     /// What comes from the keyboard. The buttons use `send`.
     func type(_ text: String) {
+        if text == "\u{03}" { return interrupt() }
         if text != " ", text != "\r" { typedLine = screen.cursor.line }
         send(text)
     }

@@ -5,6 +5,7 @@
 "Optimization preview" = "Vista previa de optimización";
 "Running" = "En marcha";
 "Failed" = "Ha fallado";
+"1 change" = "1 cambio";
 "%lld changes" = "%lld cambios";
 "free on this Mac" = "libres en este Mac";
 "ready to clean" = "se pueden limpiar";
@@ -41,6 +42,7 @@
 "Nothing to clean" = "No hay nada que limpiar";
 "Mole did not find anything worth removing." = "Mole no ha encontrado nada que merezca la pena borrar.";
 "System caches are not in this total. They need your password, and a preview never asks for it." = "Este total no incluye las cachés del sistema. Necesitan tu contraseña y una vista previa nunca la pide.";
+"1 change to apply" = "1 cambio por aplicar";
 "%lld changes to apply" = "%lld cambios por aplicar";
 "Would change" = "Se cambiaría";
 "Already fine" = "Ya está bien";

@@ -98,8 +98,16 @@
         }
 
         /// The same as pressing Control-C: Mole stops in order and prints its summary.
+        /// Mole lends the terminal to some of its steps. Control-C would stop only that step, and Mole would go on
+        /// with the next one, so Mole gets the signal too.
         public func interrupt() {
-            send(Data([0x03]))
+            queue.async { [master, pid, status] in
+                guard !status.isClosed, !status.hasExited else { return }
+                let isLent = tcgetpgrp(master) != pid
+                var controlC: UInt8 = 0x03
+                _ = write(master, &controlC, 1)
+                if isLent { kill(-pid, SIGINT) }
+            }
         }
 
         /// False while the command hides what is typed, as `sudo` does with the password.

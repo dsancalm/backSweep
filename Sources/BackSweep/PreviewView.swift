@@ -168,8 +168,9 @@ private struct OptimizeResult: View {
     }
 
     private var summary: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("\(run.optimize.outcomes[.applied] ?? 0) changes to apply").font(.system(size: 20, weight: .semibold))
+        let applied = run.optimize.outcomes[.applied] ?? 0
+        return VStack(alignment: .leading, spacing: 12) {
+            (applied == 1 ? Text("1 change to apply") : Text("\(applied) changes to apply")).font(.system(size: 20, weight: .semibold))
             GeometryReader { geometry in
                 let total = CGFloat(outcomes.reduce(0) { $0 + $1.count })
                 let space = geometry.size.width - 2 * CGFloat(outcomes.count - 1)

@@ -186,6 +186,7 @@ private struct PreviewStatus: View {
         switch run.task {
         case .clean where run.clean.totalBytes == 0 && run.clean.isPartial: Text("Size unknown")
         case .clean: Text(verbatim: run.clean.formattedTotal)
+        case .optimize where run.optimize.outcomes[.applied] == 1: Text("1 change")
         case .optimize: Text("\(run.optimize.outcomes[.applied] ?? 0) changes")
         }
     }

@@ -170,6 +170,13 @@ do_ui type "h"
 wait_for 5 "What you type now is hidden"
 shot 11-clean-typed
 [[ "$(ui has "Skip system caches")" == false ]] || { echo "Skip is still offered" >&2; failures=$((failures + 1)); }
+# The question before quitting must not be under the bubble, and the bubble comes back when Mole goes on.
+do_ui quit
+wait_for 5 "Mole is still running"
+sleep 1
+shot 11-quit-question
+do_ui press "Keep running"
+wait_for 5 "What you type now is hidden"
 do_ui press "Stop"
 wait_for 5 "Stopped"
 do_ui press "Exit"
