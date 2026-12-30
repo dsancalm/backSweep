@@ -25,7 +25,7 @@ Mole is used from the terminal. backSweep is for people who want the same result
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/preview-dark.png">
-    <img src=".github/assets/preview-light.png" alt="Cleanup preview: a ring chart with the space that can be cleaned in each category" width="420">
+    <img src=".github/assets/preview-light.png" alt="Cleanup preview: a ring chart with the space that can be cleaned in each category" width="456">
   </picture>
 </p>
 
