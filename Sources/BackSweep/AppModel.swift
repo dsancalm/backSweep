@@ -140,10 +140,14 @@ extension MoleTask {
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .clean: "sparkles"
-        case .optimize: "gauge.medium"
+    func icon(size: CGFloat) -> some View {
+        Group {
+            switch self {
+            case .clean: Image(nsImage: Broom.image(size: size))
+            case .optimize: Image(systemName: "gauge.medium").font(.system(size: size * 0.9, weight: .medium))
+            }
         }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

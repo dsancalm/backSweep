@@ -13,13 +13,17 @@ struct HomeView: View {
                 DiskCard(reclaimable: reclaimable)
                 VStack(spacing: 2) {
                     ForEach(MoleTask.allCases, id: \.self) { task in
-                        MenuRow(title: task.previewTitle, symbol: "eye", action: { model.openPreview(task) }) {
+                        MenuRow(title: task.previewTitle, action: { model.openPreview(task) }) {
+                            Image(systemName: "eye").font(.system(size: 13, weight: .medium))
+                        } trailing: {
                             PreviewStatus(run: model.previews[task])
                         }
                     }
                     Divider().padding(.vertical, 4)
                     ForEach(MoleTask.allCases, id: \.self) { task in
-                        MenuRow(title: task.title, symbol: task.symbol, action: { model.openSession(task) }) {
+                        MenuRow(title: task.title, action: { model.openSession(task) }) {
+                            task.icon(size: 17)
+                        } trailing: {
                             if runningTask == task {
                                 HStack(spacing: 6) {
                                     Text("Running")
@@ -96,7 +100,7 @@ private struct DiskCard: View {
                     HStack(spacing: 2) {
                         Rectangle().fill(Theme.rest).frame(width: width(disk.used - freed, in: geometry, of: disk))
                         if freed > 0 {
-                            Rectangle().fill(Theme.accent)
+                            Rectangle().fill(Theme.sweep)
                                 .frame(width: max(3, width(freed, in: geometry, of: disk)))
                         }
                         Rectangle().fill(Theme.track)
@@ -133,10 +137,10 @@ private struct DiskSpace {
     }
 }
 
-private struct MenuRow<Trailing: View>: View {
+private struct MenuRow<Icon: View, Trailing: View>: View {
     let title: LocalizedStringKey
-    let symbol: String
     let action: () -> Void
+    @ViewBuilder let icon: Icon
     @ViewBuilder let trailing: Trailing
 
     @Environment(\.isEnabled) private var isEnabled
@@ -145,9 +149,7 @@ private struct MenuRow<Trailing: View>: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Image(systemName: symbol)
-                    .font(.system(size: 13, weight: .medium))
-                    .frame(width: 20)
+                icon.frame(width: 20).accessibilityHidden(true)
                 Text(title).font(.system(size: 13, weight: .medium))
                 Spacer()
                 trailing.font(.system(size: 12)).foregroundStyle(Theme.secondaryText)

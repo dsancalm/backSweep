@@ -14,7 +14,7 @@ struct PreviewView: View {
     var body: some View {
         VStack(spacing: 14) {
             BubbleHeader(
-                task: MoleTaskHeader(title: task.previewTitle, symbol: task.symbol), status: status,
+                task: task, title: task.previewTitle, status: status,
                 close: model.closeBubble)
             if showsLog {
                 LogView(lines: run.log)

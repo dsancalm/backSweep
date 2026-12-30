@@ -95,7 +95,7 @@ struct BreakdownChart: View {
 
     private func bar(_ slice: Breakdown.Slice, largest: Int64) -> some View {
         GeometryReader { geometry in
-            Capsule().fill(slice.name == nil ? Theme.rest : Theme.accent)
+            Capsule().fill(slice.name == nil ? AnyShapeStyle(Theme.rest) : AnyShapeStyle(Theme.sweep))
                 .frame(width: max(4, geometry.size.width * CGFloat(slice.bytes) / CGFloat(largest)))
         }
         .frame(height: 6)

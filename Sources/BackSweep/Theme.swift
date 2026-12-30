@@ -7,6 +7,12 @@ enum Theme {
     static let hairline = color(light: 0xE2E2E5, dark: 0x2A2D31)
     static let secondaryText = color(light: 0x5F6166, dark: 0xA3A5AA)
     static let accent = color(light: 0x257DE0, dark: 0x338CED)
+    private static let accentEnd = color(light: 0x00A98F, dark: 0x2FC8A6)
+    /// The trail that the broom leaves in the icon of the app. It marks what a cleanup takes away.
+    static let sweep = LinearGradient(colors: [accent, accentEnd], startPoint: .leading, endPoint: .trailing)
+    static let turningSweep = AngularGradient(
+        colors: [accentEnd.opacity(0), accentEnd, accent], center: .center, startAngle: .degrees(0),
+        endAngle: .degrees(252))
     static let track = color(light: 0xE7E7E9, dark: 0x2B2D31)
     static let rest = color(light: 0xB4B6BB, dark: 0x5C5F66)
     static let warning = color(light: 0xC77700, dark: 0xFBB315)
@@ -110,26 +116,21 @@ extension View {
     func card(padding: CGFloat = 14) -> some View {
         self.padding(padding)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.hairline))
     }
 }
 
 /// Title row shared by the bubbles.
 struct BubbleHeader: View {
-    let task: MoleTaskHeader
+    let task: MoleTask
+    let title: LocalizedStringKey
     let status: Text
     var close: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: task.symbol)
-                .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 32, height: 32)
-                .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                .accessibilityHidden(true)
+            task.icon(size: 22)
             VStack(alignment: .leading, spacing: 1) {
-                Text(task.title).font(.system(size: 14, weight: .semibold))
+                Text(title).font(.system(size: 14, weight: .semibold))
                 status.font(.system(size: 12)).foregroundStyle(Theme.secondaryText).lineLimit(1)
             }
             Spacer(minLength: 8)
@@ -142,11 +143,6 @@ struct BubbleHeader: View {
     }
 }
 
-struct MoleTaskHeader {
-    let title: LocalizedStringKey
-    let symbol: String
-}
-
 /// Turning arc for work with no known end.
 struct SweepIndicator: View {
     var lineWidth: CGFloat = 2
@@ -156,12 +152,7 @@ struct SweepIndicator: View {
     var body: some View {
         Circle()
             .trim(from: 0, to: 0.7)
-            .stroke(
-                AngularGradient(
-                    colors: [Theme.accent.opacity(0), Theme.accent], center: .center, startAngle: .degrees(0),
-                    endAngle: .degrees(252)),
-                style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-            )
+            .stroke(Theme.turningSweep, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
             .padding(lineWidth / 2)
             .rotationEffect(.degrees(isTurning ? 360 : 0))
             .onAppear {

@@ -7,7 +7,7 @@ final class StatusIcon: ObservableObject {
         case idle, running, attention
     }
 
-    @Published private(set) var image = Broom.image(angle: 0, hasBadge: false)
+    @Published private(set) var image = Broom.image()
 
     var state = State.idle {
         didSet { if state != oldValue { apply() } }
@@ -20,7 +20,7 @@ final class StatusIcon: ObservableObject {
         timer?.invalidate()
         timer = nil
         step = 0
-        image = Broom.image(angle: 0, hasBadge: state == .attention)
+        image = Broom.image(hasBadge: state == .attention)
         guard state == .running, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
         let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.advance() }
@@ -31,7 +31,7 @@ final class StatusIcon: ObservableObject {
 
     private func advance() {
         step += 1
-        image = Broom.image(angle: sin(Double(step) * 0.6) * 14, hasBadge: false)
+        image = Broom.image(angle: sin(Double(step) * 0.6) * 14)
     }
 }
 
@@ -53,9 +53,12 @@ struct StatusLabel: View {
 }
 
 enum Broom {
-    /// Template image, so macOS paints it to match the menu bar.
-    static func image(angle: Double, hasBadge: Bool) -> NSImage {
-        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+    /// Template image, so macOS paints it to match the menu bar. It is drawn on a grid of 18 points.
+    static func image(size: CGFloat = 18, angle: Double = 0, hasBadge: Bool = false) -> NSImage {
+        let image = NSImage(size: NSSize(width: size, height: size), flipped: false) { _ in
+            let scale = NSAffineTransform()
+            scale.scale(by: size / 18)
+            scale.concat()
             let swing = NSAffineTransform()
             swing.translateX(by: 14.5, yBy: 16)
             swing.rotate(byDegrees: angle)

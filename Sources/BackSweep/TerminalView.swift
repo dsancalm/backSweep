@@ -24,7 +24,6 @@ struct TerminalView: View {
         }
         .background(TerminalInput(send: session.send))
         .background(TerminalPalette.background, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.hairline))
         .environment(\.colorScheme, .dark)
     }
 

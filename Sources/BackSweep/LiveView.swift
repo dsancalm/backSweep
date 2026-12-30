@@ -11,7 +11,7 @@ struct LiveView: View {
     var body: some View {
         VStack(spacing: 14) {
             BubbleHeader(
-                task: MoleTaskHeader(title: session.task.title, symbol: session.task.symbol), status: status,
+                task: session.task, title: session.task.title, status: status,
                 close: session.phase == .running ? nil : model.closeBubble)
             switch session.phase {
             case .ready: confirmation
@@ -37,10 +37,11 @@ struct LiveView: View {
     private var confirmation: some View {
         VStack(spacing: 14) {
             Spacer()
-            Image(systemName: session.task.symbol)
-                .font(.system(size: 40, weight: .light))
-                .foregroundStyle(Theme.accent)
-                .accessibilityHidden(true)
+            session.task.icon(size: 56)
+                .overlay(alignment: .bottom) {
+                    Capsule().fill(Theme.sweep).frame(width: 72, height: 4).offset(y: 10)
+                }
+                .padding(.bottom, 10)
             headline.font(.system(size: 22, weight: .semibold))
             (session.task == .clean
                 ? Text(
