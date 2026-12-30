@@ -38,7 +38,7 @@ final class BubbleController: NSObject {
         let frame = NSRect(x: x, y: anchor.y - height + Self.margin, width: width, height: height)
 
         let panel = BubblePanel(contentRect: frame)
-        panel.contentView = NSHostingView(
+        panel.contentView = BubbleHostingView(
             rootView: VStack(spacing: 0) {
                 BubbleChrome(width: size.width, arrowX: anchor.x - x - Self.margin) {
                     content.frame(width: size.width)
@@ -128,7 +128,7 @@ private final class BubblePanel: NSPanel {
         if event.type == .leftMouseDown {
             let shownFor = ProcessInfo.processInfo.systemUptime - shownAt
             ignoresClick = event.clickCount > 1 || shownFor < NSEvent.doubleClickInterval
-            let trace = "\(event.clickCount) \(event.timestamp - shownAt) \(shownFor) \(NSEvent.doubleClickInterval)\n"
+            let trace = "\(isKeyWindow) \(event.clickCount) \(event.timestamp - shownAt) \(shownFor) \(NSEvent.doubleClickInterval)\n"
             let file = "/tmp/clicks.txt"
             let old = (try? String(contentsOfFile: file, encoding: .utf8)) ?? ""
             try? (old + trace).write(toFile: file, atomically: true, encoding: .utf8)
@@ -140,6 +140,11 @@ private final class BubblePanel: NSPanel {
     override func cancelOperation(_ sender: Any?) {
         onEscape()
     }
+}
+
+/// One click is enough, also when another window has taken the keyboard in the meantime.
+private final class BubbleHostingView<Content: View>: NSHostingView<Content> {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
 private struct BubbleChrome<Content: View>: View {

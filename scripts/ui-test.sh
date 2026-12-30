@@ -130,6 +130,7 @@ sleep 1
 shot 11-clean-finished
 do_ui press "Exit"
 
+for _ in 1 2 3 4 5; do # TEMP
 # A double click opens the confirmation and does not confirm, and another one starts Mole and does not answer it.
 do_ui open
 sleep 1
@@ -147,6 +148,7 @@ wait_for 1 "Continue with password"
 do_ui press "Stop"
 wait_for 5 "Stopped"
 do_ui press "Exit"
+done # TEMP
 
 # A command that ends while its bubble is away keeps the result until the user sees it.
 do_ui open
