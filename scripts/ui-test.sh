@@ -21,7 +21,7 @@ do_ui() { ui "$@" > /dev/null || failures=$((failures + 1)); }
 
 shot() { screencapture -x "$out/$1.png"; }
 
-# Only the bubble, on a transparent background, for the README.
+# Only the bubble, on a transparent background.
 shot_window() { screencapture -x -o -l "$(ui window)" "$out/$1.png" || failures=$((failures + 1)); }
 
 dark() {
@@ -92,10 +92,8 @@ shot 2-preview-running
 wait_for 120 "Nothing was changed"
 sleep 1
 shot 3-preview-finished
-shot_window preview-light
 dark true
 shot 3-preview-finished-dark
-shot_window preview-dark
 dark false
 
 do_ui press "Bars"
@@ -228,14 +226,33 @@ do_ui press "Vista previa de limpieza"
 wait_for 120 "No se ha cambiado nada"
 sleep 1
 shot 12-spanish
-shot_window preview-es-light
 dark true
 shot 13-spanish-dark
-shot_window preview-es-dark
 do_ui open
 sleep 1
 shot 14-spanish-menu-dark
 dark false
+
+# The pictures of the README show the output of a real Mole that the unit tests keep. What it finds in the runner
+# changes with every image.
+fixtures="$PWD/Tests/BackSweepCoreTests/Fixtures"
+printf '#!/bin/bash\nsed "s|/Users/runner/.config/mole|%s|" "%s/clean.txt"\n' "$fixtures" "$fixtures" |
+    sudo tee "$mo" > /dev/null
+readme_shots() {
+    do_ui open
+    wait_for 10 "$1"
+    do_ui press "$1"
+    wait_for 10 "$2"
+    sleep 1
+    shot_window "$3-light"
+    dark true
+    shot_window "$3-dark"
+    dark false
+}
+start -AppleLanguages '(en)' -AppleLocale en_US
+readme_shots "Cleanup preview" "Nothing was changed" preview
+start -AppleLanguages '(es)' -AppleLocale es_ES
+readme_shots "Vista previa de limpieza" "No se ha cambiado nada" preview-es
 
 # A preview that fails has to say so in the bubble and in the menu.
 start -AppleLanguages '(en)' -AppleLocale en_US
@@ -255,8 +272,17 @@ wait_for 5 "It ended with code 3"
 do_ui open
 sleep 1
 
-# Without Mole the menu explains how to install it.
+# Mole can disappear while a bubble is open. The preview has to say so instead of waiting for it.
+do_ui press "Clean"
+wait_for 5 "See the preview first"
 sudo rm "$mo"
+do_ui press "See the preview first"
+wait_for 5 "Mole is not installed"
+shot 18-preview-without-mole
+do_ui open
+sleep 1
+
+# Without Mole the menu explains how to install it.
 do_ui press "Quit"
 start -AppleLanguages '(en)' -AppleLocale en_US
 do_ui open

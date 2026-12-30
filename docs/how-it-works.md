@@ -24,7 +24,7 @@ The command runs in a terminal inside the bubble (a pseudoterminal of macOS, dra
 
 ## The figures
 
-The total is the one Mole prints. A `+` after it means that there is more: Mole adds one when it could not measure everything, and backSweep also does when Mole announces something without a size, such as `npm cache · would clean`.
+The total is the one Mole prints. A `+` after it means that there is more: Mole adds one when it could not measure everything, and backSweep also does when another tool deletes part of it, such as `npm cache · would clean`, because Mole leaves that out of its total.
 
 The parts of the chart come from the detailed list that Mole leaves in `~/.config/mole/clean-list.txt`, because some of the lines on screen have no size. While the preview is still running, that list does not exist yet and the parts are added up from the lines on screen, so they can change at the end.
 

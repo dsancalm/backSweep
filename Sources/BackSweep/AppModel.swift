@@ -38,9 +38,16 @@ final class AppModel: ObservableObject {
     }
 
     func startPreview(_ task: MoleTask) {
-        guard previews[task]?.phase != .running, runningSession == nil, let mole else { return }
-        let process = PreviewProcess(executable: mole, task: task)
+        guard previews[task]?.phase != .running, runningSession == nil else { return }
+        // It can be gone since the menu last looked for it.
+        findMole()
         previews[task] = PreviewRun(task: task)
+        defer { updateIcon() }
+        guard let mole else {
+            previews[task]?.failToStart(NSLocalizedString("Mole is not installed", comment: ""))
+            return
+        }
+        let process = PreviewProcess(executable: mole, task: task)
         do {
             let events = try process.start()
             processes[task] = process
@@ -50,7 +57,6 @@ final class AppModel: ObservableObject {
         } catch {
             previews[task]?.failToStart(error.localizedDescription)
         }
-        updateIcon()
     }
 
     func cancelPreview(_ task: MoleTask) {
@@ -87,7 +93,7 @@ final class AppModel: ObservableObject {
     /// run it again.
     func openSession(_ task: MoleTask, replacingResult: Bool = false) {
         if runningSession == nil, replacingResult || sessions[task] == nil {
-            guard let mole else { return }
+            findMole()
             let session = LiveSession(task: task, executable: mole)
             session.onPhaseChange = { [weak self, weak session] in
                 guard let session else { return }

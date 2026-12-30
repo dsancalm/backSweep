@@ -20,9 +20,9 @@ public struct CleanReport: Equatable, Sendable {
     public private(set) var categories: [Category] = []
     /// Section Mole is scanning. It is also the last one once the command ends.
     public private(set) var currentSection: String?
-    /// The total is a minimum: Mole says so with a "+", or it announced something with no size, such as
+    /// The total is a minimum: Mole says so with a "+", or another tool deletes part of it, such as
     /// "npm cache · would clean".
-    public var isPartial: Bool { isAnnouncedTotalPartial || hasUnmeasuredRow }
+    public var isPartial: Bool { isAnnouncedTotalPartial || hasRowOutsideTotal }
     /// System caches need administrator access, and a preview never asks for it.
     public private(set) var excludesSystemCaches = false
     /// Mole printed the summary of a finished preview.
@@ -34,7 +34,7 @@ public struct CleanReport: Equatable, Sendable {
 
     private var announcedTotal: Int64?
     private var isAnnouncedTotalPartial = false
-    private var hasUnmeasuredRow = false
+    private var hasRowOutsideTotal = false
 
     public init() {}
 
@@ -104,14 +104,18 @@ public struct CleanReport: Equatable, Sendable {
     }
 
     private mutating func appendItem(_ text: String) {
-        guard let bytes = MoleOutput.lastSize(in: text) else {
-            if !text.contains("would skip") { hasUnmeasuredRow = true }
-            return
-        }
-        guard !categories.isEmpty, bytes > 0 else { return }
+        if Self.isOutsideTotal(text) { hasRowOutsideTotal = true }
+        guard let bytes = MoleOutput.lastSize(in: text), !categories.isEmpty, bytes > 0 else { return }
         let label =
             text.range(of: " · ", options: .backwards).map { text[..<$0.lowerBound] }
             ?? text.prefix { $0 != "," }
         categories[categories.count - 1].items.append(Item(label: String(label), bytes: bytes))
+    }
+
+    /// Mole leaves out of its total what npm, Docker, Tart or Homebrew delete on their own, even when it prints their
+    /// size. Any other row is in the total, also those with no size, such as "Trash · would empty, 5 items".
+    private static func isOutsideTotal(_ row: String) -> Bool {
+        row.hasSuffix(" would clean") || row.hasPrefix("Homebrew cleanup · ")
+            || [" would prune", " would cleanup"].contains(where: row.contains)
     }
 }

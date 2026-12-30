@@ -32,11 +32,11 @@ final class LiveSession: ObservableObject {
     /// Line of the terminal where the user last typed something other than Space or Return.
     @Published private var typedLine: Int?
 
-    private let executable: URL
+    private let executable: URL?
     private var terminal: PseudoTerminal?
     private let output = OutputBuffer()
 
-    init(task: MoleTask, executable: URL) {
+    init(task: MoleTask, executable: URL?) {
         self.task = task
         self.executable = executable
     }
@@ -49,6 +49,10 @@ final class LiveSession: ObservableObject {
 
     func start() {
         guard phase == .ready else { return }
+        guard let executable else {
+            phase = .failed(NSLocalizedString("Mole is not installed", comment: ""))
+            return
+        }
         do {
             terminal = try PseudoTerminal(
                 executable: executable, arguments: task.liveArguments, environment: MoleEnvironment.live(),

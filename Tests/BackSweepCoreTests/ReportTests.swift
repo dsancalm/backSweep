@@ -25,7 +25,7 @@ final class ReportTests: XCTestCase {
     func testReadsTheTotalThatMoleAnnounces() throws {
         let report = try cleanReport()
         XCTAssertTrue(report.isComplete)
-        // The rows of npm, Corepack and pip have no size, so there is more than Mole adds up.
+        // npm, Corepack and pip clean their own caches, so there is more than Mole adds up.
         XCTAssertTrue(report.isPartial)
         XCTAssertEqual(report.totalBytes, 817_900_000)
         XCTAssertEqual(report.detailsPath, "/Users/runner/.config/mole/clean-list.txt")
@@ -94,6 +94,25 @@ final class ReportTests: XCTestCase {
         XCTAssertFalse(report("➤ Developer tools", "  ○ npm cache · would clean").foundNothing)
         XCTAssertTrue(report("➤ Developer tools", "  ○ pip cache · would skip (whitelist)").foundNothing)
         XCTAssertTrue(report("Potential space: 0B · 0 items").foundNothing)
+    }
+
+    func testOnlyWhatAnotherToolDeletesIsMissingFromTheTotal() {
+        let total = "Potential space: 12.34GB · 40 items"
+        // Mole measures these and adds its own "+" when it cannot.
+        for row in [
+            "Trash · would empty, 5 items", "Orphaned services · 2 found dry",
+            "Orphaned app container stubs, 3 stubs dry",
+            "Chrome Service Worker, would clean 12.0MB, 3 protected", "Chrome · 2 items, 1.5MB dry",
+        ] {
+            XCTAssertFalse(report("➤ User essentials", "  ○ " + row, total).isPartial, row)
+        }
+        for row in [
+            "npm cache · would clean", "Docker unused data · would prune dangling images",
+            "Tart caches · would prune items older than 30 days (4.20GB)", "Homebrew cleanup · would free 1.2GB",
+            "Homebrew cleanup · 3 items", "Homebrew · would cleanup",
+        ] {
+            XCTAssertTrue(report("➤ Developer tools", "  ○ " + row, total).isPartial, row)
+        }
     }
 
     func testAPlusSignMeansThatThereMayBeMore() {
