@@ -80,6 +80,7 @@ case "type":
         if keys[character] != nil { continue }
         for isDown in [true, false] {
             let event = CGEvent(keyboardEventSource: nil, virtualKey: character == "\r" ? 36 : 0, keyDown: isDown)
+            event?.flags = []
             var codes = Array(String(character).utf16)
             event?.keyboardSetUnicodeString(stringLength: codes.count, unicodeString: &codes)
             event?.post(tap: .cghidEventTap)

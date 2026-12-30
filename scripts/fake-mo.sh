@@ -22,7 +22,7 @@ if [[ -z "$choice" ]]; then
     if [[ "$password" == "test-passwordé" ]]; then
         printf '%s✓%s Admin access granted\n\n' "$green" "$reset"
     else
-        printf 'Authentication failed, continuing with user-level cleanup\n\n'
+        printf 'Authentication failed with %q\n\n' "$password"
     fi
 else
     printf ' %sSkipped%s\n\n' "$gray" "$reset"
