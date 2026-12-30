@@ -27,6 +27,7 @@ struct LiveView: View {
     private var status: Text {
         switch session.phase {
         case .ready: Text("Nothing has started yet")
+        case .running where session.isStopping: Text("Stopping…")
         case .running: Text("Running. You can stop it at any time.")
         case .finished(.completed):
             Text(Image(systemName: "checkmark.circle.fill")).foregroundColor(Theme.success) + Text(verbatim: " ")

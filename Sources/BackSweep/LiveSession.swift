@@ -29,6 +29,8 @@ final class LiveSession: ObservableObject {
     }
     @Published private(set) var screen = TerminalScreen(columns: LiveSession.columns, rows: 24)
     @Published private var hidesInput = false
+    /// Mole can still take a moment to leave the step it is on.
+    @Published private(set) var isStopping = false
     /// Line of the terminal where the user last typed something other than Space or Return.
     @Published private var typedLine: Int?
 
@@ -85,6 +87,7 @@ final class LiveSession: ObservableObject {
     }
 
     func interrupt() {
+        isStopping = true
         terminal?.interrupt()
     }
 

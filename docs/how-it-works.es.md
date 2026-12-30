@@ -16,7 +16,7 @@ Por este motivo las vistas previas y los comandos se abren en una segunda ventan
 * Un comando real se abre en la burbuja con una confirmación. Hasta que se pulsa **Limpiar ahora** u **Optimizar ahora** no se inicia ningún proceso. El segundo clic de un doble clic se ignora, así que no puede confirmar por accidente.
 * Una vista previa nunca pide la contraseña. Mole deja entonces las cachés del sistema fuera del total, y la app lo indica.
 * Mientras hay un comando en marcha, salir de backSweep pide confirmación, porque lo dejaría a medias.
-* **Detener** equivale a Control-C para todo Mole. Algunos pasos de Mole se quedan con el terminal, y ahí la tecla sola pararía el paso y Mole seguiría con el siguiente.
+* **Detener** equivale a Control-C para todo Mole. Algunos pasos de Mole se quedan con el terminal, y ahí la tecla sola pararía el paso y Mole seguiría con el siguiente. Otros se ejecutan aparte del terminal, donde la tecla no llega. Un paso que se ejecuta como administrador puede tardar en acabar hasta su tiempo límite.
 
 ## La contraseña
 

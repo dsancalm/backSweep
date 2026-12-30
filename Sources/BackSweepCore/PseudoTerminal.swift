@@ -98,16 +98,28 @@
         }
 
         /// The same as pressing Control-C: Mole stops in order and prints its summary.
-        /// Mole lends the terminal to some of its steps. Control-C would stop only that step, and Mole would go on
-        /// with the next one, so Mole gets the signal too.
+        /// The key reaches only the group of processes in front. Mole lends the terminal to some of its steps, and would
+        /// go on with the next one. Others run in a group of their own, and Mole would wait for them. So the rest of the
+        /// groups get the signal too, with Mole always the first.
         public func interrupt() {
             queue.async { [master, pid, status] in
                 guard !status.isClosed, !status.hasExited else { return }
-                let isLent = tcgetpgrp(master) != pid
+                let front = tcgetpgrp(master)
+                let others = Self.groups(inSession: pid).subtracting([pid, front])
+                if front != pid { kill(-pid, SIGINT) }
                 var controlC: UInt8 = 0x03
                 _ = write(master, &controlC, 1)
-                if isLent { kill(-pid, SIGINT) }
+                for group in others { kill(-group, SIGINT) }
             }
+        }
+
+        private static func groups(inSession session: pid_t) -> Set<pid_t> {
+            // Some room for the processes that start between the two calls.
+            var processes = [pid_t](repeating: 0, count: Int(proc_listallpids(nil, 0)) + 64)
+            let count = proc_listallpids(&processes, Int32(processes.count * MemoryLayout<pid_t>.stride))
+            // A process that has just ended has no group, and -1 or 0 would reach other programs.
+            return Set(processes.prefix(Int(max(count, 0))).filter { $0 > 0 && getsid($0) == session }.map(getpgid))
+                .filter { $0 > 1 }
         }
 
         /// False while the command hides what is typed, as `sudo` does with the password.

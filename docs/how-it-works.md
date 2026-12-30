@@ -16,7 +16,7 @@ For this reason the previews and the commands open in a second window with the s
 * A real command opens in the bubble with a confirmation. Until **Clean now** or **Optimize now** is pressed, no process is started. The second click of a double click is ignored, so it cannot confirm by accident.
 * A preview never asks for the password. Mole then leaves the system caches out of the total, and the app says so.
 * While a command is running, quitting backSweep asks for confirmation, because it would stop the command halfway.
-* **Stop** is Control-C for the whole of Mole. Some steps of Mole take the terminal for themselves, and there the key alone would stop the step and Mole would go on with the next one.
+* **Stop** is Control-C for the whole of Mole. Some steps of Mole take the terminal for themselves, and there the key alone would stop the step and Mole would go on with the next one. Others run apart from the terminal, where the key does not reach them. A step that runs as administrator can take up to its time limit to end.
 
 ## The password
 

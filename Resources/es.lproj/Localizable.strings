@@ -86,6 +86,7 @@
 "Nothing has started yet" = "Todavía no ha empezado nada";
 "Running. You can stop it at any time." = "En marcha. Puedes detenerlo cuando quieras.";
 "Finished" = "Terminado";
+"Stopping…" = "Deteniendo…";
 "Stopped" = "Detenido";
 "Ended with code %lld" = "Ha terminado con el código %lld";
 "Could not start" = "No se ha podido iniciar";

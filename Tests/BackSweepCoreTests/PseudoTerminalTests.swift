@@ -85,6 +85,19 @@
             XCTAssertEqual(result.exitCode, 130)
         }
 
+        func testInterruptStopsAStepThatRunsInItsOwnGroup() throws {
+            // What `timeout` of coreutils does when Mole finds it. Bash runs its trap only when the step is over.
+            let step = "perl -e 'setpgrp(0, 0); $| = 1; print qq(ready\\n); exec qw(sleep 20)'"
+            let result = try run("trap 'echo all stopped; exit 130' INT; \(step); echo next step") {
+                terminal, output in
+                wait { output.text.contains("ready") }
+                terminal.interrupt()
+            }
+            XCTAssertTrue(result.text.contains("all stopped"))
+            XCTAssertFalse(result.text.contains("next step"))
+            XCTAssertEqual(result.exitCode, 130)
+        }
+
         func testAllTheOutputArrivesBeforeTheExit() throws {
             let result = try run("seq 1 5000")
             XCTAssertTrue(result.text.hasSuffix("5000\r\n"))
